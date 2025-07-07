@@ -1,60 +1,86 @@
-import { Suspense } from "react"
-
-import { listRegions } from "@lib/data/regions"
-import { StoreRegion } from "@medusajs/types"
+import { listCategories } from "@lib/data/categories"
+import CategoriesSlider from "@modules/home/components/categories-slider"
+import ContactCard from "@modules/layout/components/contact-card"
+import LocaleSwitch from "@modules/layout/components/locale-switch"
+import MobileNavbar from "@modules/layout/components/mobile-navbar"
+import Search from "@modules/layout/components/search"
+import Link from "next/link"
+import TopBar from "../top-bar"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import CartButton from "@modules/layout/components/cart-button"
-import SideMenu from "@modules/layout/components/side-menu"
+import AllCategories from "@modules/layout/components/all-categories"
+import { retrieveCustomer } from "@lib/data/customer"
+import { retrieveCart } from "@lib/data/cart"
+import PromotionsBtn from "@modules/layout/components/promotions-btn"
 
 export default async function Nav() {
-  const regions = await listRegions().then((regions: StoreRegion[]) => regions)
+// const regions = await listRegions().then((regions: StoreRegion[]) => regions)
+    const categories = await listCategories()
+    const customer = await retrieveCustomer().catch(() => null)    
+    const { items } = await retrieveCart() || {}
+    
+    const navLinks = [
+        { name: "Accueil", active: true, to: "/" },
+        { name: "Acheter par Marque", active: false, to: "/brands" },
+        { name: "A propos de nous", active: false, to: "/about" },
+        { name: "Contact", active: false, to: "/contact" },
+    ]
+    return (
+        <>
+            <TopBar customer={ customer }/>
+            <nav className="bg-white relative z-[49]">
+                <div className="max-w-screen-lg flex items-center md:block mx-auto p-4">
+                    <div className="w-full flex flex-wrap items-center justify-between">
+                        <a href="#" className="text-lg font-semibold">
+                            <img src="/images/logo.svg" alt="Logo" className="max-h-11"/>
+                        </a>
+                        <Search className="hidden md:flex" categories={ categories }/>
+                        <ContactCard className="hidden md:block"/>
+                    </div>
+                    <hr className="hidden md:block my-4"/>
+                    <div className="hidden md:block absolute md:static min-h-screen md:min-h-fit bg-white top-0 start-0 z-50 w-full md:w-auto">
+                        <div className="flex md:hidden items-center px-2 py-3 text-body">
+                            <LocalizedClientLink href="/cart" className="relative py-2 px-4 bg-primary-20 rounded-lg flex items-center text-sm font-semibold">
+                                <svg className="h-4 w-4 me-2" stroke="currentColor" fill="none" strokeWidth="3" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                                Mon Panier
+                                {
+                                    items && items.length > 0 &&
+                                    <div className="absolute inline-flex items-center justify-center w-2 h-2 text-xs font-bold text-white bg-red-500 rounded-full -top-0.5 -end-0.5"></div>
+                                }
+                            </LocalizedClientLink>
+                            <LocaleSwitch className="ms-auto me-2" />
+                        </div>
 
-  return (
-    <div className="sticky top-0 inset-x-0 z-50 group">
-      <header className="relative h-16 mx-auto border-b duration-200 bg-white border-ui-border-base">
-        <nav className="content-container txt-xsmall-plus text-ui-fg-subtle flex items-center justify-between w-full h-full text-small-regular">
-          <div className="flex-1 basis-0 h-full flex items-center">
-            <div className="h-full">
-              <SideMenu regions={regions} />
-            </div>
-          </div>
-
-          <div className="flex items-center h-full">
-            <LocalizedClientLink
-              href="/"
-              className="txt-compact-xlarge-plus hover:text-ui-fg-base uppercase"
-              data-testid="nav-store-link"
-            >
-              Medusa Store
-            </LocalizedClientLink>
-          </div>
-
-          <div className="flex items-center gap-x-6 h-full flex-1 basis-0 justify-end">
-            <div className="hidden small:flex items-center gap-x-6 h-full">
-              <LocalizedClientLink
-                className="hover:text-ui-fg-base"
-                href="/account"
-                data-testid="nav-account-link"
-              >
-                Account
-              </LocalizedClientLink>
-            </div>
-            <Suspense
-              fallback={
-                <LocalizedClientLink
-                  className="hover:text-ui-fg-base flex gap-2"
-                  href="/cart"
-                  data-testid="nav-cart-link"
-                >
-                  Cart (0)
-                </LocalizedClientLink>
-              }
-            >
-              <CartButton />
-            </Suspense>
-          </div>
-        </nav>
-      </header>
-    </div>
-  )
+                        <ul className="text-sm flex flex-col md:items-center md:p-0 md:flex-row md:space-x-6 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
+                            <div className="me-auto hidden md:flex">
+                                {/* <button className="flex bg-tertiary-50 px-4 py-2.5 rounded-full items-center">
+                                    <svg className="h-5 w-5 me-2" stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 20 20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd"></path></svg>
+                                    Toutes les Catégories
+                                </button> */}
+                                <AllCategories categories={ categories }/>
+                                <PromotionsBtn />
+                            </div>
+                            {
+                                navLinks.map(link =>
+                                    <LocalizedClientLink key={ link.name } href={ link.to }>{ link.name }</LocalizedClientLink>
+                                )
+                            }
+                            <li className="hidden md:block">
+                                <LocalizedClientLink href="/cart" className="relative py-2 px-4 bg-primary-20 rounded-lg flex items-center text-sm font-semibold">
+                                    <svg className="h-4 w-4 me-2" stroke="currentColor" fill="none" strokeWidth="3" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                                    Mon Panier
+                                    {
+                                        items && items.length > 0 &&
+                                        <div className="absolute inline-flex items-center justify-center w-2 h-2 text-xs font-bold text-white bg-red-500 rounded-full -top-0.5 -end-0.5"></div>
+                                    }
+                                </LocalizedClientLink>
+                            </li>
+                        </ul>
+                        <hr className="hidden md:block mt-4"/>
+                    </div>
+                    <MobileNavbar navLinks={ navLinks } />
+                </div>
+                {/* <Search className="flex max-w-screen-lg mx-auto md:hidden mb-4 px-4" categories={ categories }/> */}
+            </nav>
+        </>
+    )
 }

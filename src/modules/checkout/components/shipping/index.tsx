@@ -185,11 +185,11 @@ const Shipping: React.FC<ShippingProps> = ({
         <>
           <div className="grid">
             <div className="flex flex-col">
-              <span className="font-medium txt-medium text-ui-fg-base">
-                Shipping method
-              </span>
+              {/* <span className="font-medium txt-medium text-ui-fg-base">
+                Livraison
+              </span> */}
               <span className="mb-4 text-ui-fg-muted txt-medium">
-                How would you like you order delivered
+                Où souhaitez-vous que votre commande soit livrée
               </span>
             </div>
             <div data-testid="delivery-options-container">

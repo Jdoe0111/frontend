@@ -1,5 +1,5 @@
 import { deleteLineItem } from "@lib/data/cart"
-import { Spinner, Trash } from "@medusajs/icons"
+import { Spinner, Trash, XMark } from "@medusajs/icons"
 import { clx } from "@medusajs/ui"
 import { useState } from "react"
 
@@ -32,7 +32,7 @@ const DeleteButton = ({
         className="flex gap-x-1 text-ui-fg-subtle hover:text-ui-fg-base cursor-pointer"
         onClick={() => handleDelete(id)}
       >
-        {isDeleting ? <Spinner className="animate-spin" /> : <Trash />}
+        {isDeleting ? <Spinner className="animate-spin" /> : <XMark className="bg-gray-100 w-6 h-6 p-1 rounded-full" />}
         <span>{children}</span>
       </button>
     </div>

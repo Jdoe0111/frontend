@@ -15,8 +15,10 @@ export const listCategories = async (query?: Record<string, any>) => {
       {
         query: {
           fields:
-            "*category_children, *products, *parent_category, *parent_category.parent_category",
+            "*category_children, *category_children.category_children, *products, *parent_category, *parent_category.parent_category, +metadata",
           limit,
+          parent_category_id: "null",
+          include_descendants_tree: true,
           ...query,
         },
         next,

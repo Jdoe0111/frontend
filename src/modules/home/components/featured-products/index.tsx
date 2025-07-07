@@ -1,5 +1,8 @@
 import { HttpTypes } from "@medusajs/types"
 import ProductRail from "@modules/home/components/featured-products/product-rail"
+import CategoryRail from "../categories-rail"
+import OffersRail from "../offers/offers-rail"
+import React from "react"
 
 export default async function FeaturedProducts({
   collections,
@@ -8,9 +11,23 @@ export default async function FeaturedProducts({
   collections: HttpTypes.StoreCollection[]
   region: HttpTypes.StoreRegion
 }) {
-  return collections.map((collection) => (
-    <li key={collection.id}>
-      <ProductRail collection={collection} region={region} />
-    </li>
-  ))
+
+  const [popularProducts] = collections.filter(col => col.handle === "popular-products")
+  const [bestSells] = collections.filter(col => col.handle === "best-sells")
+    return (
+      <>
+        <li key={ 0 }>
+          <CategoryRail collection={popularProducts} region={region} />
+        </li>
+        <li key={ 1 }>
+          <OffersRail region={ region } />
+        </li>
+        <li key={ 2 }>
+          <ProductRail collection={popularProducts} region={region} />
+        </li>
+        <li key={ 3 }>
+          <ProductRail collection={bestSells} region={region} />
+        </li>
+      </>
+    )
 }

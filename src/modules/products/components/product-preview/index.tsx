@@ -1,3 +1,5 @@
+"use client"
+
 import { Text } from "@medusajs/ui"
 import { listProducts } from "@lib/data/products"
 import { getProductPrice } from "@lib/util/get-product-price"
@@ -6,13 +8,15 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
 
-export default async function ProductPreview({
+export default function ProductPreview({
   product,
   isFeatured,
+  isPromotion,
   region,
 }: {
   product: HttpTypes.StoreProduct
   isFeatured?: boolean
+  isPromotion?: boolean
   region: HttpTypes.StoreRegion
 }) {
   // const pricedProduct = await listProducts({
@@ -31,7 +35,7 @@ export default async function ProductPreview({
   return (
     <LocalizedClientLink href={`/products/${product.handle}`} className="group">
       <div data-testid="product-wrapper">
-        <Thumbnail
+        {/* <Thumbnail
           thumbnail={product.thumbnail}
           images={product.images}
           size="full"
@@ -44,6 +48,25 @@ export default async function ProductPreview({
           <div className="flex items-center gap-x-2">
             {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
           </div>
+        </div> */}
+        <div className="px-2">
+            <div className="rounded-xl overflow-hidden">
+                {/* image with tag */}
+                <div className="relative h-52 mb-4 overflow-hidden">
+                    <img src={ product.thumbnail || "#" } alt="Product" className="max-w-full max-h-full h-full object-contain rounded-xl" />
+                    {
+                      isPromotion
+                      ? <span className="absolute start-2 top-2 bg-red-500 text-white text-xs rounded-full font-semibold py-1 px-2">PROMO</span>
+                      : <span className="absolute start-2 top-2 bg-secondary-70 text-white text-xs rounded-full font-semibold py-1 px-2">NOUVEAU</span>
+                    }
+                </div>
+                {/* category */}
+                <span className="text-sm text-secondary-70 mb-1">{ product.categories?.[0]?.name }</span>
+                {/* title */}
+                <p className="text-body font-semibold mb-5">{ product.title }</p>
+                {/* price */}
+                <span className="text-sm text-secondary-70">{ product.variants?.[0]?.calculated_price?.original_amount } { `${product.variants?.[0]?.calculated_price?.currency_code}`.toUpperCase() }</span>
+            </div>
         </div>
       </div>
     </LocalizedClientLink>

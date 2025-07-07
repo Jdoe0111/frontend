@@ -29,18 +29,18 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
 
   return (
     <div>
-      <div className="flex flex-col gap-y-2 txt-medium text-ui-fg-subtle ">
-        <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-y-2 txt-medium text-ui-fg-subtle text-body">
+        {/* <div className="flex items-center justify-between">
           <span className="flex gap-x-1 items-center">
             Subtotal (excl. shipping and taxes)
           </span>
           <span data-testid="cart-subtotal" data-value={subtotal || 0}>
             {convertToLocale({ amount: subtotal ?? 0, currency_code })}
           </span>
-        </div>
+        </div> */}
         {!!discount_total && (
           <div className="flex items-center justify-between">
-            <span>Discount</span>
+            <span className="font-bold">Remise</span>
             <span
               className="text-ui-fg-interactive"
               data-testid="cart-discount"
@@ -51,18 +51,18 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
             </span>
           </div>
         )}
-        <div className="flex items-center justify-between">
+        {/* <div className="flex items-center justify-between">
           <span>Shipping</span>
           <span data-testid="cart-shipping" data-value={shipping_subtotal || 0}>
             {convertToLocale({ amount: shipping_subtotal ?? 0, currency_code })}
           </span>
-        </div>
-        <div className="flex justify-between">
+        </div> */}
+        {/* <div className="flex justify-between">
           <span className="flex gap-x-1 items-center ">Taxes</span>
           <span data-testid="cart-taxes" data-value={tax_total || 0}>
             {convertToLocale({ amount: tax_total ?? 0, currency_code })}
           </span>
-        </div>
+        </div> */}
         {!!gift_card_total && (
           <div className="flex items-center justify-between">
             <span>Gift card</span>
@@ -77,9 +77,12 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
           </div>
         )}
       </div>
-      <div className="h-px w-full border-b border-gray-200 my-4" />
+      {
+        discount_total ?
+        <div className="h-px w-full border-b border-gray-200 my-4" /> : null
+      }
       <div className="flex items-center justify-between text-ui-fg-base mb-2 txt-medium ">
-        <span>Total</span>
+        <span className="font-bold">Total</span>
         <span
           className="txt-xlarge-plus"
           data-testid="cart-total"

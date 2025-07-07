@@ -21,6 +21,27 @@ module.exports = {
         padding: "padding-top padding-right padding-bottom padding-left",
       },
       colors: {
+        body: "#184262",
+        footer: "#184363",
+        mute: "#737373",
+        primary: {
+          0: "",
+          20: "#fce9f0",
+          70: "#f279a3",
+          90: "#ff477b",
+        },
+        secondary: {
+          0: "#f0f9f5",
+          20: "#cceadf",
+          70: "#009a62",
+          90: "#00613E",
+        },
+        tertiary: {
+          0: "#f0f9f5",
+          20: "#cceadf",
+          50: "#edf4f6",
+          90: "#56778F",
+        },
         grey: {
           0: "#FFFFFF",
           5: "#F9FAFB",
@@ -34,6 +55,10 @@ module.exports = {
           80: "#1F2937",
           90: "#111827",
         },
+      },
+      backgroundImage: {
+        subscription: "url('/images/subscription/background.jpg')",
+        hero: "radial-gradient(78.8% 78.8% at 50% 50%, #FFB9D1 0%, #F27AA3 100%)",
       },
       borderRadius: {
         none: "0px",
@@ -60,6 +85,7 @@ module.exports = {
       },
       fontFamily: {
         sans: [
+          "Nunito",
           "Inter",
           "-apple-system",
           "BlinkMacSystemFont",

@@ -12,6 +12,7 @@ import PaymentContainer, {
 import Divider from "@modules/common/components/divider"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
+import PaymentButton from "../payment-button"
 
 const Payment = ({
   cart,
@@ -29,7 +30,7 @@ const Payment = ({
   const [cardBrand, setCardBrand] = useState<string | null>(null)
   const [cardComplete, setCardComplete] = useState(false)
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState(
-    activeSession?.provider_id ?? ""
+    activeSession?.provider_id ?? (availablePaymentMethods.length > 0 ? availablePaymentMethods[0].id : "")
   )
 
   const searchParams = useSearchParams()
@@ -71,12 +72,14 @@ const Payment = ({
       scroll: false,
     })
   }
-
+  useEffect(() => {
+    handleSubmit()
+  }, [])
   const handleSubmit = async () => {
     setIsLoading(true)
     try {
-      const shouldInputCard =
-        isStripeFunc(selectedPaymentMethod) && !activeSession
+      // const shouldInputCard =
+      //   isStripeFunc(selectedPaymentMethod) && !activeSession
 
       const checkActiveSession =
         activeSession?.provider_id === selectedPaymentMethod
@@ -87,14 +90,14 @@ const Payment = ({
         })
       }
 
-      if (!shouldInputCard) {
-        return router.push(
-          pathname + "?" + createQueryString("step", "review"),
-          {
-            scroll: false,
-          }
-        )
-      }
+      // if (!shouldInputCard) {
+      //   return router.push(
+      //     pathname + "?" + createQueryString("step", "review"),
+      //     {
+      //       scroll: false,
+      //     }
+      //   )
+      // }
     } catch (err: any) {
       setError(err.message)
     } finally {
@@ -184,8 +187,8 @@ const Payment = ({
             error={error}
             data-testid="payment-method-error-message"
           />
-
-          <Button
+          <PaymentButton cart={cart} data-testid="submit-order-button" />
+          {/* <Button
             size="large"
             className="mt-6"
             onClick={handleSubmit}
@@ -199,10 +202,10 @@ const Payment = ({
             {!activeSession && isStripeFunc(selectedPaymentMethod)
               ? " Enter card details"
               : "Continue to review"}
-          </Button>
+          </Button> */}
         </div>
 
-        <div className={isOpen ? "hidden" : "block"}>
+        {/* <div className={isOpen ? "hidden" : "block"}>
           {cart && paymentReady && activeSession ? (
             <div className="flex items-start gap-x-1 w-full">
               <div className="flex flex-col w-1/3">
@@ -251,7 +254,7 @@ const Payment = ({
               </Text>
             </div>
           ) : null}
-        </div>
+        </div> */}
       </div>
       <Divider className="mt-8" />
     </div>

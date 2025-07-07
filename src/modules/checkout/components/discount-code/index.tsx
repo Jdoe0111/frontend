@@ -55,7 +55,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
     <div className="w-full bg-white flex flex-col">
       <div className="txt-medium">
         <form action={(a) => addPromotionCode(a)} className="w-full mb-5">
-          <Label className="flex gap-x-1 my-2 items-center">
+          {/* <Label className="flex gap-x-1 my-2 items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
               type="button"
@@ -63,18 +63,19 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
               data-testid="add-discount-button"
             >
               Add Promotion Code(s)
-            </button>
+            </button> */}
 
             {/* <Tooltip content="You can add multiple promotion codes">
               <InformationCircleSolid color="var(--fg-muted)" />
             </Tooltip> */}
-          </Label>
+          {/* </Label> */}
 
-          {isOpen && (
-            <>
-              <div className="flex w-full gap-x-2">
+          {/* {isOpen && ( */}
+            <div className="max-w-md w-full mx-auto">
+              <div className="flex w-full gap-x-2 flex-wrap">
                 <Input
-                  className="size-full"
+                  className="size-full rounded-full shadow-none px-4 bg-gray-200 placeholder:text-body"
+                  placeholder="Code de coupon"
                   id="promotion-input"
                   name="code"
                   type="text"
@@ -82,10 +83,10 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
                   data-testid="discount-input"
                 />
                 <SubmitButton
-                  variant="secondary"
+                  className="bg-primary-70 whitespace-normal text-xs md:text-base shadow-none rounded-full"
                   data-testid="discount-apply-button"
                 >
-                  Apply
+                  Appliquer le coupon
                 </SubmitButton>
               </div>
 
@@ -93,15 +94,15 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
                 error={message}
                 data-testid="discount-error-message"
               />
-            </>
-          )}
+            </div>
+          {/* )} */}
         </form>
 
         {promotions.length > 0 && (
           <div className="w-full flex items-center">
             <div className="flex flex-col w-full">
               <Heading className="txt-medium mb-2">
-                Promotion(s) applied:
+                Promotion(s) appliquées:
               </Heading>
 
               {promotions.map((promotion) => {
