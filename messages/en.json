@@ -46,7 +46,10 @@
     "breadcrumb": "Home > Cart > Checkout",
     "view_cart": "View cart",
     "privacy_notice": "Your personal data will be used to process your order, support your experience on this site, and for other purposes described in our ",
-    "place_order": "Place order"
+    "place_order": "Place order",
+    "summary": {
+      "in_cart": "In your Cart"
+    }
   },
   "cart": {
     "sign_in_prompt": {

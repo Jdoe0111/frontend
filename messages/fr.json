@@ -46,7 +46,10 @@
     "breadcrumb": "Accueil > Panier > Commander",
     "view_cart": "Voir le panier",
     "privacy_notice": "Vos données personnelles seront utilisées pour traiter votre commande, soutenir votre expérience sur ce site, et pour d'autres finalités décrites dans notre ",
-    "place_order": "Passer la commande"
+    "place_order": "Passer la commande",
+    "summary": {
+      "in_cart": "Dans votre panier"
+    }
   },
   "cart": {
     "sign_in_prompt": {
