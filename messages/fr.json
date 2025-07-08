@@ -49,8 +49,19 @@
     "place_order": "Passer la commande"
   },
   "cart": {
-    "title": "Cart",
-    "description": "View your cart"
+    "sign_in_prompt": {
+      "heading": "Vous avez déjà un compte ?",
+      "subheading": "Connectez-vous pour une meilleure expérience.",
+      "sign_in": "Se connecter"
+    },
+    "empty": {
+      "heading": "Panier",
+      "message": "Votre panier est vide. Changeons cela, utilisez le lien ci-dessous pour commencer à parcourir nos produits.",
+      "explore": "Explorer les produits"
+    },
+    "item_select": {
+      "placeholder": "Sélectionner..."
+    }
   },
   "categories": {
     "fallback_description": "Catégorie {title}."
@@ -208,6 +219,20 @@
       "thank_you": "Merci !",
       "order_success": "Votre commande a été passée avec succès.",
       "summary": "Résumé"
+    }
+  },
+  "brand_products": {
+    "filter": {
+      "brands_label": "Nos Marques",
+      "select_brand": "Sélectionnez une marque",
+      "search_placeholder": "Recherch"
+    }
+  },
+  "buy_per_brand": {
+    "select_brand": {
+      "brands_label": "Nos marques",
+      "select_category": "Sélectionnez une catégorie",
+      "search_placeholder": "Recherch"
     }
   }
 }

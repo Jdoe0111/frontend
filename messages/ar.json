@@ -49,8 +49,19 @@
     "place_order": "إتمام الطلب"
   },
   "cart": {
-    "title": "Cart",
-    "description": "View your cart"
+    "sign_in_prompt": {
+      "heading": "هل لديك حساب بالفعل؟",
+      "subheading": "سجّل الدخول لتجربة أفضل.",
+      "sign_in": "تسجيل الدخول"
+    },
+    "empty": {
+      "heading": "عربة التسوق",
+      "message": "لا يوجد أي شيء في عربة التسوق الخاصة بك. لنغير ذلك، استخدم الرابط أدناه لبدء تصفح منتجاتنا.",
+      "explore": "تصفح المنتجات"
+    },
+    "item_select": {
+      "placeholder": "اختر..."
+    }
   },
   "categories": {
     "fallback_description": "فئة {title}."
@@ -208,6 +219,20 @@
       "thank_you": "شكرًا لك!",
       "order_success": "تم تقديم طلبك بنجاح.",
       "summary": "الملخص"
+    }
+  },
+  "brand_products": {
+    "filter": {
+      "brands_label": "علاماتنا التجارية",
+      "select_brand": "اختر علامة تجارية",
+      "search_placeholder": "بحث"
+    }
+  },
+  "buy_per_brand": {
+    "select_brand": {
+      "brands_label": "علاماتنا التجارية",
+      "select_category": "اختر فئة",
+      "search_placeholder": "بحث"
     }
   }
 }
