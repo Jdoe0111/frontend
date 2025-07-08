@@ -4,10 +4,12 @@ import Svg from "@modules/common/components/svg"
 import LocaleSwitch from "@modules/layout/components/locale-switch"
 import ShippingCard from "@modules/layout/components/shipping-card"
 import UserMenu from "@modules/layout/components/user-menu"
+import { getTranslations } from 'next-intl/server';
 
 const SOCIAL_MEDIA = ["facebook", "whatsapp", "instagram", "youtube"]
 
 const TopBar = async ({ customer }) => {
+    const t = await getTranslations('layout.top_bar');
     const { socials } = await sdk.client.fetch("/store/socials")
     const socialMedia = socials.filter(social => SOCIAL_MEDIA.includes(social.name.toLowerCase()))
 
@@ -28,7 +30,7 @@ const TopBar = async ({ customer }) => {
                     <LocaleSwitch className="!rounded-lg !text-current"/>
                     { customer ?
                         <UserMenu customer={ customer }/> :
-                        <LocalizedClientLink href="/account" className="text-sm text-white hover:text-secondary-20 ms-2 font-semibold">Se connecter</LocalizedClientLink>
+                        <LocalizedClientLink href="/account" className="text-sm text-white hover:text-secondary-20 ms-2 font-semibold">{t('sign_in')}</LocalizedClientLink>
                     }
                 </div>
             </div>

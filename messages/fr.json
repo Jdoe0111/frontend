@@ -237,5 +237,31 @@
       "select_category": "Sélectionnez une catégorie",
       "search_placeholder": "Recherch"
     }
+  },
+  "layout": {
+    "footer": {
+      "store_location": "Emplacement du magasin",
+      "contact_us": "Contactez nous",
+      "payment_methods": "Nos modes de paiement",
+      "bank_transfer": "Virement bancaire direct",
+      "cash_on_delivery": "Paiement à la livraison",
+      "copyright": "Copyright 2020 padadyally Tous droits réservés"
+    },
+    "nav": {
+      "home": "Accueil",
+      "shop_by_brand": "Acheter par Marque",
+      "about_us": "A propos de nous",
+      "contact": "Contact",
+      "my_cart": "Mon Panier"
+    },
+    "subscription": {
+      "newsletter": "Rejoignez notre newsletter",
+      "join_message": "Rejoignez plus d'un demi-million d'amateurs de vitamines et obtenez nos dernières offres, articles et ressources !",
+      "email_placeholder": "Adresse e-mail",
+      "subscribe": "S'abonner"
+    },
+    "top_bar": {
+      "sign_in": "Se connecter"
+    }
   }
 }

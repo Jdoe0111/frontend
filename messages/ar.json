@@ -237,5 +237,31 @@
       "select_category": "اختر فئة",
       "search_placeholder": "بحث"
     }
+  },
+  "layout": {
+    "footer": {
+      "store_location": "موقع المتجر",
+      "contact_us": "اتصل بنا",
+      "payment_methods": "طرق الدفع",
+      "bank_transfer": "تحويل بنكي مباشر",
+      "cash_on_delivery": "الدفع عند الاستلام",
+      "copyright": "حقوق النشر 2020 padadyally جميع الحقوق محفوظة"
+    },
+    "nav": {
+      "home": "الرئيسية",
+      "shop_by_brand": "تسوق حسب الماركة",
+      "about_us": "معلومات عنا",
+      "contact": "اتصل بنا",
+      "my_cart": "عربة التسوق"
+    },
+    "subscription": {
+      "newsletter": "انضم إلى النشرة الإخبارية لدينا",
+      "join_message": "انضم إلى أكثر من نصف مليون من محبي الفيتامينات واحصل على أحدث عروضنا ومقالاتنا ومواردنا!",
+      "email_placeholder": "البريد الإلكتروني",
+      "subscribe": "اشترك"
+    },
+    "top_bar": {
+      "sign_in": "تسجيل الدخول"
+    }
   }
 }

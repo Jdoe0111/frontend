@@ -11,18 +11,20 @@ import AllCategories from "@modules/layout/components/all-categories"
 import { retrieveCustomer } from "@lib/data/customer"
 import { retrieveCart } from "@lib/data/cart"
 import PromotionsBtn from "@modules/layout/components/promotions-btn"
+import { getTranslations } from 'next-intl/server';
 
 export default async function Nav() {
 // const regions = await listRegions().then((regions: StoreRegion[]) => regions)
+    const t = await getTranslations('layout.nav');
     const categories = await listCategories()
     const customer = await retrieveCustomer().catch(() => null)    
     const { items } = await retrieveCart() || {}
     
     const navLinks = [
-        { name: "Accueil", active: true, to: "/" },
-        { name: "Acheter par Marque", active: false, to: "/brands" },
-        { name: "A propos de nous", active: false, to: "/about" },
-        { name: "Contact", active: false, to: "/contact" },
+        { name: t('home'), active: true, to: "/" },
+        { name: t('shop_by_brand'), active: false, to: "/brands" },
+        { name: t('about_us'), active: false, to: "/about" },
+        { name: t('contact'), active: false, to: "/contact" },
     ]
     return (
         <>
@@ -41,7 +43,7 @@ export default async function Nav() {
                         <div className="flex md:hidden items-center px-2 py-3 text-body">
                             <LocalizedClientLink href="/cart" className="relative py-2 px-4 bg-primary-20 rounded-lg flex items-center text-sm font-semibold">
                                 <svg className="h-4 w-4 me-2" stroke="currentColor" fill="none" strokeWidth="3" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                                Mon Panier
+                                {t('my_cart')}
                                 {
                                     items && items.length > 0 &&
                                     <div className="absolute inline-flex items-center justify-center w-2 h-2 text-xs font-bold text-white bg-red-500 rounded-full -top-0.5 -end-0.5"></div>

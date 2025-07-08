@@ -237,5 +237,31 @@
       "select_category": "Select a category",
       "search_placeholder": "Search"
     }
+  },
+  "layout": {
+    "footer": {
+      "store_location": "Store Location",
+      "contact_us": "Contact Us",
+      "payment_methods": "Payment Methods",
+      "bank_transfer": "Direct Bank Transfer",
+      "cash_on_delivery": "Cash on Delivery",
+      "copyright": "Copyright 2020 padadyally. All rights reserved."
+    },
+    "nav": {
+      "home": "Home",
+      "shop_by_brand": "Shop by Brand",
+      "about_us": "About Us",
+      "contact": "Contact",
+      "my_cart": "My Cart"
+    },
+    "subscription": {
+      "newsletter": "Join our newsletter",
+      "join_message": "Join over half a million vitamin lovers and get our latest offers, articles, and resources!",
+      "email_placeholder": "Email address",
+      "subscribe": "Subscribe"
+    },
+    "top_bar": {
+      "sign_in": "Sign In"
+    }
   }
 }
