@@ -4,14 +4,16 @@ import CheckoutForm from "@modules/check/components/checkout-form"
 import PaymentMethod from "@modules/check/components/payment-method"
 import PaymentWrapper from "@modules/checkout/components/payment-wrapper"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { useTranslations } from 'next-intl';
 
 const Checkout = async () => {
+    const t = useTranslations('checkout');
     const cart = await retrieveCart() || {}
 
     return (
         <div className="max-w-screen-lg mx-auto px-4 py-8">
             <div className="text-gray-500 text-sm font-semibold mb-8">
-                Accueil &gt; Cart &gt; <span className="text-body">Commander</span>
+                {t('breadcrumb')}
             </div>
             <div className="flex justify-between items-center bg-secondary-0 p-4 rounded-lg mb-8">
                 <div className="text-sm text-secondary-70 flex-1">
@@ -25,7 +27,7 @@ const Checkout = async () => {
                         null
                     }
                 </div>
-                <LocalizedClientLink href="/cart" className="block self-start text-white font-bold text-xs bg-primary-70 px-4 py-2 rounded-full">View cart</LocalizedClientLink>
+                <LocalizedClientLink href="/cart" className="block self-start text-white font-bold text-xs bg-primary-70 px-4 py-2 rounded-full">{t('view_cart')}</LocalizedClientLink>
             </div>
             <PaymentWrapper cart={ cart }>
                 <form action="">
@@ -35,8 +37,8 @@ const Checkout = async () => {
                             <CartDetails cart={ cart } />
                             <PaymentMethod />
                             <div className="mt-8">
-                                <p className="text-mute text-sm mb-4">Vos données personnelles seront utilisées pour traiter votre commande, soutenir votre expérience sur ce site, et pour d'autres fins décrites dans notre </p>
-                                <button className="bg-primary-70 px-4 py-2 text-sm rounded-full text-white">Passer la commande</button>
+                                <p className="text-mute text-sm mb-4">{t('privacy_notice')}</p>
+                                <button className="bg-primary-70 px-4 py-2 text-sm rounded-full text-white">{t('place_order')}</button>
                             </div>
                         </div>
                     </div>

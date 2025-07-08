@@ -1,3 +1,80 @@
 {
-    
+  "common": {
+    "go_to_frontpage": "Go to frontpage",
+    "page_not_found": "Page not found",
+    "send": "Send",
+    "cancel": "Cancel",
+    "add": "Add"
+  },
+  "error": {
+    "something_went_wrong": "Something went wrong",
+    "cart_not_found": "The cart you tried to access does not exist. Clear your cookies and try again.",
+    "page_not_exist": "The page you tried to access does not exist."
+  },
+  "store": {
+    "title": "Produits",
+    "no_products": "No products found.",
+    "sort_by": "Sort by",
+    "latest_arrivals": "Latest Arrivals",
+    "price_low_high": "Price: Low -> High",
+    "price_high_low": "Price: High -> Low",
+    "page_title": "Store",
+    "page_description": "Explore all of our products."
+  },
+  "profile": {
+    "title": "Profile",
+    "description": "View and update your profile information, including your name, email, and phone number. You can also update your billing address, or change your password."
+  },
+  "orders": {
+    "title": "Orders",
+    "description": "View your previous orders and their status. You can also create returns or exchanges for your orders if needed.",
+    "details_description": "View your order"
+  },
+  "addresses": {
+    "title": "Shipping Addresses",
+    "description": "View and update your shipping addresses, you can add as many as you like. Saving your addresses will make them available during checkout."
+  },
+  "contact": {
+    "heading": "Contact us",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "toast_failed": "Failed to send the message!",
+    "toast_success": "Message sent successfully!"
+  },
+  "checkout": {
+    "breadcrumb": "Home > Cart > Checkout",
+    "view_cart": "View cart",
+    "privacy_notice": "Your personal data will be used to process your order, support your experience on this site, and for other purposes described in our ",
+    "place_order": "Place order"
+  },
+  "cart": {
+    "title": "Cart",
+    "description": "View your cart"
+  },
+  "categories": {
+    "fallback_description": "{title} category."
+  },
+  "order": {
+    "confirmed_title": "Order Confirmed",
+    "confirmed_description": "Your purchase was successful",
+    "transfer_title": "Transfer request for order {id}",
+    "transfer_intro": "You've received a request to transfer ownership of your order ({id}). If you agree to this request, you can approve the transfer by clicking the button below.",
+    "transfer_accept": "If you accept, the new owner will take over all responsibilities and permissions associated with this order.",
+    "transfer_decline": "If you do not recognize this request or wish to retain ownership, no further action is required.",
+    "transfer_declined_title": "Order transfer declined!",
+    "transfer_declined_success": "Transfer of order {id} has been successfully declined.",
+    "transfer_declined_error": "There was an error declining the transfer. Please try again.",
+    "transfer_accepted_title": "Order transfered!",
+    "transfer_accepted_success": "Order {id} has been successfully transfered to the new owner.",
+    "transfer_accepted_error": "There was an error accepting the transfer. Please try again.",
+    "error_message": "Error message: {error}"
+  },
+  "collections": {
+    "fallback_description": "{title} collection."
+  },
+  "account": {
+    "login_title": "Sign in",
+    "login_description": "Sign in to your Medusa Store account."
+  }
 }

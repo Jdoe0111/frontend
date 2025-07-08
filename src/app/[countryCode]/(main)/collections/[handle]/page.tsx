@@ -6,6 +6,7 @@ import { listRegions } from "@lib/data/regions"
 import { StoreCollection, StoreRegion } from "@medusajs/types"
 import CollectionTemplate from "@modules/collections/templates"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+import { getTranslations } from 'next-intl/server';
 
 type Props = {
   params: Promise<{ handle: string; countryCode: string }>
@@ -51,6 +52,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
+  const t = await getTranslations('collections');
   const params = await props.params
   const collection = await getCollectionByHandle(params.handle)
 
@@ -60,7 +62,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   const metadata = {
     title: `${collection.title} | Medusa Store`,
-    description: `${collection.title} collection`,
+    description: collection.description || t('fallback_description', { title: collection.title }),
   } as Metadata
 
   return metadata

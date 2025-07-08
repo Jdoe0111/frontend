@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { listOrders } from "@lib/data/orders"
 import Divider from "@modules/common/components/divider"
 import TransferRequestForm from "@modules/account/components/transfer-request-form"
+import { getTranslations } from 'next-intl/server';
 
 export const metadata: Metadata = {
   title: "Orders",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 }
 
 export default async function Orders() {
+  const t = await getTranslations('orders');
   const orders = await listOrders()
 
   if (!orders) {
@@ -21,10 +23,9 @@ export default async function Orders() {
   return (
     <div className="w-full" data-testid="orders-page-wrapper">
       <div className="mb-8 flex flex-col gap-y-4">
-        <h1 className="text-2xl-semi">Orders</h1>
+        <h1 className="text-2xl-semi">{t('title')}</h1>
         <p className="text-base-regular">
-          View your previous orders and their status. You can also create
-          returns or exchanges for your orders if needed.
+          {t('description')}
         </p>
       </div>
       <div>

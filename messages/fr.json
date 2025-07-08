@@ -1,3 +1,80 @@
 {
-    
+  "common": {
+    "go_to_frontpage": "Aller à la page d'accueil",
+    "page_not_found": "Page non trouvée",
+    "send": "Envoyer",
+    "cancel": "Annuler",
+    "add": "Ajouter"
+  },
+  "error": {
+    "something_went_wrong": "Une erreur s'est produite",
+    "cart_not_found": "Le panier que vous avez essayé d'accéder n'existe pas. Veuillez effacer vos cookies et réessayer.",
+    "page_not_exist": "La page que vous avez essayé d'accéder n'existe pas."
+  },
+  "store": {
+    "title": "Produits",
+    "no_products": "Aucun produit trouvé.",
+    "sort_by": "Trier par",
+    "latest_arrivals": "Nouveautés",
+    "price_low_high": "Prix : du plus bas au plus élevé",
+    "price_high_low": "Prix : du plus élevé au plus bas",
+    "page_title": "Boutique",
+    "page_description": "Découvrez tous nos produits."
+  },
+  "profile": {
+    "title": "Profil",
+    "description": "Consultez et mettez à jour les informations de votre profil, y compris votre nom, votre e-mail et votre numéro de téléphone. Vous pouvez également mettre à jour votre adresse de facturation ou changer votre mot de passe."
+  },
+  "orders": {
+    "title": "Commandes",
+    "description": "Consultez vos commandes précédentes et leur statut. Vous pouvez également créer des retours ou des échanges si nécessaire.",
+    "details_description": "Consultez votre commande"
+  },
+  "addresses": {
+    "title": "Adresses de livraison",
+    "description": "Consultez et mettez à jour vos adresses de livraison, vous pouvez en ajouter autant que vous le souhaitez. Enregistrer vos adresses les rendra disponibles lors du paiement."
+  },
+  "contact": {
+    "heading": "Contactez-nous",
+    "name": "Nom",
+    "email": "E-mail",
+    "message": "Message",
+    "toast_failed": "Échec de l'envoi du message !",
+    "toast_success": "Message envoyé avec succès !"
+  },
+  "checkout": {
+    "breadcrumb": "Accueil > Panier > Commander",
+    "view_cart": "Voir le panier",
+    "privacy_notice": "Vos données personnelles seront utilisées pour traiter votre commande, soutenir votre expérience sur ce site, et pour d'autres finalités décrites dans notre ",
+    "place_order": "Passer la commande"
+  },
+  "cart": {
+    "title": "Cart",
+    "description": "View your cart"
+  },
+  "categories": {
+    "fallback_description": "Catégorie {title}."
+  },
+  "order": {
+    "confirmed_title": "Commande confirmée",
+    "confirmed_description": "Votre achat a été effectué avec succès",
+    "transfer_title": "Demande de transfert pour la commande {id}",
+    "transfer_intro": "Vous avez reçu une demande de transfert de propriété de votre commande ({id}). Si vous acceptez cette demande, vous pouvez approuver le transfert en cliquant sur le bouton ci-dessous.",
+    "transfer_accept": "Si vous acceptez, le nouveau propriétaire assumera toutes les responsabilités et permissions associées à cette commande.",
+    "transfer_decline": "Si vous ne reconnaissez pas cette demande ou souhaitez conserver la propriété, aucune action supplémentaire n'est requise.",
+    "transfer_declined_title": "Transfert de commande refusé !",
+    "transfer_declined_success": "Le transfert de la commande {id} a été refusé avec succès.",
+    "transfer_declined_error": "Une erreur s'est produite lors du refus du transfert. Veuillez réessayer.",
+    "transfer_accepted_title": "Commande transférée !",
+    "transfer_accepted_success": "La commande {id} a été transférée avec succès au nouveau propriétaire.",
+    "transfer_accepted_error": "Une erreur s'est produite lors de l'acceptation du transfert. Veuillez réessayer.",
+    "error_message": "Message d'erreur : {error}"
+  },
+  "collections": {
+    "fallback_description": "Collection {title}."
+  },
+  "account": {
+    "login_title": "Se connecter",
+    "login_description": "Connectez-vous à votre compte Medusa Store."
+  }
 }

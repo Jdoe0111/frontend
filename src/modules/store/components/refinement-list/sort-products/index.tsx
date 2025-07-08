@@ -1,6 +1,7 @@
 "use client"
 
 import FilterRadioGroup from "@modules/common/components/filter-radio-group"
+import { useTranslations } from 'next-intl';
 
 export type SortOptions = "price_asc" | "price_desc" | "created_at"
 
@@ -10,33 +11,34 @@ type SortProductsProps = {
   "data-testid"?: string
 }
 
-const sortOptions = [
-  {
-    value: "created_at",
-    label: "Latest Arrivals",
-  },
-  {
-    value: "price_asc",
-    label: "Price: Low -> High",
-  },
-  {
-    value: "price_desc",
-    label: "Price: High -> Low",
-  },
-]
-
 const SortProducts = ({
   "data-testid": dataTestId,
   sortBy,
   setQueryParams,
 }: SortProductsProps) => {
+  const t = useTranslations('store');
   const handleChange = (value: SortOptions) => {
     setQueryParams("sortBy", value)
   }
 
+  const sortOptions = [
+    {
+      value: "created_at",
+      label: t('latest_arrivals'),
+    },
+    {
+      value: "price_asc",
+      label: t('price_low_high'),
+    },
+    {
+      value: "price_desc",
+      label: t('price_high_low'),
+    },
+  ];
+
   return (
     <FilterRadioGroup
-      title="Sort by"
+      title={t('sort_by')}
       items={sortOptions}
       value={sortBy}
       handleChange={handleChange}

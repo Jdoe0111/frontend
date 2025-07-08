@@ -3,6 +3,7 @@ import { getRegion } from "@lib/data/regions"
 import ProductPreview from "@modules/products/components/product-preview"
 import { Pagination } from "@modules/store/components/pagination"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+import { getTranslations } from 'next-intl/server';
 
 const PRODUCT_LIMIT = 12
 
@@ -66,9 +67,11 @@ export default async function PaginatedProducts({
 
   const totalPages = Math.ceil(count / PRODUCT_LIMIT)
 
+  const t = await getTranslations('store');
+
   return (
     products.length <= 0 ?
-    <p className="mb-4 text-lg text-center text-mute">No products found.</p> :
+    <p className="mb-4 text-lg text-center text-mute">{t('no_products')}</p> :
     <>
       <ul
         className="grid grid-cols-2 w-full small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8"
