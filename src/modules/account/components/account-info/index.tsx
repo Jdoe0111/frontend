@@ -1,6 +1,7 @@
 import { Disclosure } from "@headlessui/react"
 import { Badge, Button, clx } from "@medusajs/ui"
 import { useEffect } from "react"
+import { useTranslations } from 'next-intl';
 
 import useToggleState from "@lib/hooks/use-toggle-state"
 import { useFormStatus } from "react-dom"
@@ -22,25 +23,22 @@ const AccountInfo = ({
   isSuccess,
   isError,
   clearState,
-  errorMessage = "An error occurred, please try again",
+  errorMessage = undefined,
   children,
   'data-testid': dataTestid
 }: AccountInfoProps) => {
+  const t = useTranslations('account.info');
   const { state, close, toggle } = useToggleState()
-
   const { pending } = useFormStatus()
-
   const handleToggle = () => {
     clearState()
     setTimeout(() => toggle(), 100)
   }
-
   useEffect(() => {
     if (isSuccess) {
       close()
     }
   }, [isSuccess, close])
-
   return (
     <div className="text-small-regular" data-testid={dataTestid}>
       <div className="flex items-end justify-between">
@@ -63,11 +61,10 @@ const AccountInfo = ({
             data-testid="edit-button"
             data-active={state}
           >
-            {state ? "Cancel" : "Edit"}
+            {state ? t('cancel') : t('edit')}
           </Button>
         </div>
       </div>
-
       {/* Success state */}
       <Disclosure>
         <Disclosure.Panel
@@ -82,11 +79,10 @@ const AccountInfo = ({
           data-testid="success-message"
         >
           <Badge className="p-2 my-4" color="green">
-            <span>{label} updated succesfully</span>
+            <span>{t('updated_success', { label })}</span>
           </Badge>
         </Disclosure.Panel>
       </Disclosure>
-
       {/* Error state  */}
       <Disclosure>
         <Disclosure.Panel
@@ -101,11 +97,10 @@ const AccountInfo = ({
           data-testid="error-message"
         >
           <Badge className="p-2 my-4" color="red">
-            <span>{errorMessage}</span>
+            <span>{errorMessage || t('error_default')}</span>
           </Badge>
         </Disclosure.Panel>
       </Disclosure>
-
       <Disclosure>
         <Disclosure.Panel
           static
@@ -126,7 +121,7 @@ const AccountInfo = ({
                 type="submit"
                 data-testid="save-button"
               >
-                Save changes
+                {t('save_changes')}
               </Button>
             </div>
           </div>

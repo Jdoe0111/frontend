@@ -4,12 +4,14 @@ import ErrorMessage from "@modules/checkout/components/error-message"
 import { SubmitButton } from "@modules/checkout/components/submit-button"
 import Input from "@modules/common/components/input"
 import { useActionState } from "react"
+import { useTranslations } from 'next-intl';
 
 type Props = {
   setCurrentView: (view: LOGIN_VIEW) => void
 }
 
 const Login = ({ setCurrentView }: Props) => {
+  const t = useTranslations('account.login');
   const [message, formAction] = useActionState(login, null)
 
   return (
@@ -17,14 +19,14 @@ const Login = ({ setCurrentView }: Props) => {
       className="max-w-sm w-full flex flex-col items-center"
       data-testid="login-page"
     >
-      <h1 className="text-large-semi uppercase mb-6">Bienvenue</h1>
+      <h1 className="text-large-semi uppercase mb-6">{t('welcome')}</h1>
       <p className="text-center text-base-regular text-ui-fg-base mb-8">
-        Connectez-vous pour accéder à une expérience d'achat améliorée.
+        {t('subheading')}
       </p>
       <form className="w-full" action={formAction}>
         <div className="flex flex-col w-full gap-y-2">
           <Input
-            label="Email"
+            label={t('email')}
             name="email"
             type="email"
             title="Enter a valid email address."
@@ -33,7 +35,7 @@ const Login = ({ setCurrentView }: Props) => {
             data-testid="email-input"
           />
           <Input
-            label="Mot de passe"
+            label={t('password')}
             name="password"
             type="password"
             autoComplete="current-password"
@@ -43,17 +45,17 @@ const Login = ({ setCurrentView }: Props) => {
         </div>
         <ErrorMessage error={message} data-testid="login-error-message" />
         <SubmitButton data-testid="sign-in-button" className="w-full mt-6 bg-primary-70 shadow-none">
-          Se connecter
+          {t('sign_in')}
         </SubmitButton>
       </form>
       <span className="text-center text-ui-fg-base text-small-regular mt-6">
-        Pas encore membre ?{" "}
+        {t('not_a_member')} {" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.REGISTER)}
           className="underline"
           data-testid="register-button"
         >
-          Rejoignez-nous 
+          {t('join_us')}
         </button>
         .
       </span>
