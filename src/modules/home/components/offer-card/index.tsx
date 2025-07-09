@@ -1,7 +1,10 @@
+import { useTranslations } from 'next-intl';
+
 interface Product {
   image: string
   price: string | number
   name: string
+  title: string
 }
 
 type ColorScheme = 'primary' | 'secondary'
@@ -27,17 +30,18 @@ const style = {
 }
 
 const OfferCard = ({ offer, colorScheme }: OfferCardProps) => {
+    const t = useTranslations('home.offer_card');
     return (
         <div 
             className={`relative w-full md:w-1/2 h-52 rounded-xl overflow-hidden flex items-center px-4 md:px-10 py-8 md:py-4 bg-no-repeat bg-contain ${ style[colorScheme].cardBg }`}
             style={{ backgroundImage: `url('${ offer?.image }')`, backgroundPosition: "95% center" }}>
             <div className={`rounded-2xl ${ style[colorScheme].tagBg } h-fit p-4 max-w-52 md:max-w-64 space-y-2`}>
                 <span className={`${ style[colorScheme].priceBg } text-xs font-semibold text-white rounded-full py-1 px-2`}>
-                    À partir de { offer?.price } MAD
+                    {t('from_price', { price: offer?.price })}
                 </span>
                 <p className="text-xs font-bold text-white capitalize">{ offer?.title }</p>
                 <button type="button" className={`bg-white py-1.5 px-4 rounded-full flex items-center text-xs font-bold ${ style[colorScheme].btnText }`}>
-                    Découvrir Maintenant
+                    {t('discover_now')}
                     <svg className="w-2.5 h-2.5 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
                         <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 9 4-4-4-4"/>
                     </svg>

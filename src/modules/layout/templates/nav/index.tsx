@@ -69,7 +69,7 @@ export default async function Nav() {
                             <li className="hidden md:block">
                                 <LocalizedClientLink href="/cart" className="relative py-2 px-4 bg-primary-20 rounded-lg flex items-center text-sm font-semibold">
                                     <svg className="h-4 w-4 me-2" stroke="currentColor" fill="none" strokeWidth="3" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                                    Mon Panier
+                                    {t('my_cart')}
                                     {
                                         items && items.length > 0 &&
                                         <div className="absolute inline-flex items-center justify-center w-2 h-2 text-xs font-bold text-white bg-red-500 rounded-full -top-0.5 -end-0.5"></div>

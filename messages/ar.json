@@ -4,7 +4,19 @@
     "page_not_found": "الصفحة غير موجودة",
     "send": "إرسال",
     "cancel": "إلغاء",
-    "add": "إضافة"
+    "add": "إضافة",
+    "cart_totals": {
+      "discount": "خصم",
+      "gift_card": "بطاقة هدية",
+      "total": "الإجمالي"
+    },
+    "dropdown": { "category": "الفئة" },
+    "carousel": { "discover_now": "اكتشف الآن" },
+    "native_select": { "select": "اختر..." },
+    "line_item_unit_price": { "original": "الأصلي" },
+    "line_item_price": { "original": "الأصلي" },
+    "line_item_options": { "variant": "النوع" },
+    "search": { "placeholder": "عن ماذا تبحث؟" }
   },
   "error": {
     "something_went_wrong": "حدث خطأ ما",
@@ -46,21 +58,58 @@
     "breadcrumb": "الرئيسية > عربة التسوق > الدفع",
     "view_cart": "عرض العربة",
     "privacy_notice": "سيتم استخدام بياناتك الشخصية لمعالجة طلبك، ودعم تجربتك على هذا الموقع، ولأغراض أخرى موضحة في ",
-    "place_order": "إتمام الطلب",
     "summary": {
       "in_cart": "في سلة التسوق الخاصة بك"
-    }
+    },
+    "shipping": {
+      "delivery": "التوصيل",
+      "edit": "تعديل",
+      "where_to_deliver": "أين ترغب في توصيل طلبك؟",
+      "continue_to_payment": "المتابعة إلى الدفع",
+      "method": "طريقة"
+    },
+    "shippingAddress": {
+      "greeting": "مرحبًا {name}، هل ترغب في استخدام أحد عناوينك المحفوظة؟",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
+      "address": "العنوان",
+      "city": "المدينة",
+      "same_as_billing": "عنوان الفاتورة هو نفسه عنوان الشحن",
+      "email": "البريد الإلكتروني",
+      "email_title": "أدخل عنوان بريد إلكتروني صالحًا.",
+      "phone": "الهاتف",
+      "country": "الدولة"
+    },
+    "addresses": {
+      "title": "عنوان الشحن",
+      "continue_to_delivery": "المتابعة إلى التوصيل",
+      "edit": "تعديل",
+      "shipping_address": "عنوان الشحن",
+      "contact": "جهة الاتصال",
+      "billing_address": "عنوان الفاتورة",
+      "same_as_billing_delivery": "عنوان الفاتورة والتوصيل متطابقان."
+    },
+    "payment": {
+      "title": "الدفع",
+      "edit": "تعديل",
+      "payment_method": "طريقة الدفع",
+      "gift_card": "بطاقة هدية",
+      "place_order": "إتمام الطلب"
+    },
+    "country_select": { "country": "الدولة" }
   },
   "cart": {
+    "title": "عربة التسوق",
+    "description": "صفحة عربة التسوق الخاصة بك حيث يمكنك مراجعة وتعديل المنتجات قبل إتمام الشراء.",
+    "empty": {
+      "heading": "عربة التسوق فارغة",
+      "message": "لا يوجد أي منتجات في عربة التسوق الخاصة بك. استخدم الرابط أدناه لبدء تصفح منتجاتنا.",
+      "explore": "تصفح المنتجات"
+    },
     "sign_in_prompt": {
       "heading": "هل لديك حساب بالفعل؟",
       "subheading": "سجّل الدخول لتجربة أفضل.",
       "sign_in": "تسجيل الدخول"
-    },
-    "empty": {
-      "heading": "عربة التسوق",
-      "message": "لا يوجد أي شيء في عربة التسوق الخاصة بك. لنغير ذلك، استخدم الرابط أدناه لبدء تصفح منتجاتنا.",
-      "explore": "تصفح المنتجات"
     },
     "item_select": {
       "placeholder": "اختر..."
@@ -82,7 +131,17 @@
     "transfer_accepted_title": "تم نقل الطلب!",
     "transfer_accepted_success": "تم نقل الطلب {id} بنجاح إلى المالك الجديد.",
     "transfer_accepted_error": "حدث خطأ أثناء قبول النقل. يرجى المحاولة مرة أخرى.",
-    "error_message": "رسالة الخطأ: {error}"
+    "error_message": "رسالة الخطأ: {error}",
+    "details": {
+      "delivery": "التوصيل",
+      "shipping_address": "عنوان الشحن",
+      "contact": "جهة الاتصال",
+      "method": "طريقة",
+      "payment": "الدفع",
+      "payment_method": "طريقة الدفع",
+      "payment_details": "تفاصيل الدفع",
+      "paid_at": "تم الدفع في"
+    }
   },
   "collections": {
     "fallback_description": "مجموعة {title}."
@@ -221,7 +280,17 @@
       "back_to_overview": "العودة إلى النظرة العامة",
       "thank_you": "شكرًا لك!",
       "order_success": "تم تقديم طلبك بنجاح.",
-      "summary": "الملخص"
+      "summary": "الملخص",
+      "details": {
+        "delivery": "التوصيل",
+        "shipping_address": "عنوان الشحن",
+        "contact": "جهة الاتصال",
+        "method": "طريقة",
+        "payment": "الدفع",
+        "payment_method": "طريقة الدفع",
+        "payment_details": "تفاصيل الدفع",
+        "paid_at": "تم الدفع في"
+      }
     }
   },
   "brand_products": {
@@ -262,6 +331,39 @@
     },
     "top_bar": {
       "sign_in": "تسجيل الدخول"
+    },
+    "promotions_btn": { "label": "عروضنا" },
+    "user_menu": { "account": "حسابي", "profile": "الملف الشخصي" },
+    "all_categories": { "button": "كل الفئات", "link": "كل الفئات" },
+    "shipping_card": {
+      "free_shipping": "توصيل مجاني ابتداءً من 130 درهم",
+      "conditions": "شروط التوصيل:",
+      "casablanca_center": "وسط الدار البيضاء:",
+      "casablanca_center_shipping": "توصيل مجاني ابتداءً من 130 درهم",
+      "casablanca_region": "منطقة الدار البيضاء:",
+      "casablanca_region_shipping": "توصيل مجاني ابتداءً من 220 درهم",
+      "casablanca_region_fee": "(أو 20 درهم رسوم التوصيل)",
+      "outside_casablanca": "خارج الدار البيضاء:",
+      "outside_casablanca_shipping": "توصيل مجاني ابتداءً من 449 درهم",
+      "outside_casablanca_fee": "(أو 30 درهم رسوم)"
+    },
+    "contact_card": { "expert_advice": "احصل على نصيحة من خبرائنا" },
+    "locale_switch": {
+      "en": "الإنجليزية (EN)",
+      "fr": "الفرنسية (FR)",
+      "ar": "العربية (AR)"
+    }
+  },
+  "products": {
+    "product_preview": {
+      "promo": "عرض",
+      "nouveau": "جديد"
+    }
+  },
+  "home": {
+    "offer_card": {
+      "discover_now": "اكتشف الآن",
+      "from_price": "ابتداءً من {price} درهم"
     }
   }
 }

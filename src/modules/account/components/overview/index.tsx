@@ -116,7 +116,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                               <span className="sr-only">
                                 {t('go_to_order', { order_id: order.display_id })}
                               </span>
-                              <ChevronDown className="-rotate-90" />
+                              <ChevronDown className="-rotate-90 rtl:rotate-90" />
                             </button>
                           </Container>
                         </LocalizedClientLink>

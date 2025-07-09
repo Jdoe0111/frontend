@@ -3,6 +3,7 @@
 import { StoreProductCategory } from "@medusajs/types";
 import LocalizedClientLink from "@modules/common/components/localized-client-link";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from 'next-intl';
 
 const RecursiveCategoryItem = ({ 
     category, 
@@ -49,7 +50,7 @@ const RecursiveCategoryItem = ({
             
             {/* Recursive rendering of children */}
             {hasChildren && isExpanded && (
-                <ul className="pl-4 border-l-2 border-gray-200 ml-2">
+                <ul className="ps-4 border-l-2 border-gray-200 ms-2">
                     {category.category_children.map((child) => (
                         <RecursiveCategoryItem 
                             key={child.id} 
@@ -70,6 +71,7 @@ const AllCategories = ({
 }) => {
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
+    const t = useTranslations('layout.all_categories');
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -94,9 +96,9 @@ const AllCategories = ({
                 className="flex bg-tertiary-50 px-4 py-2.5 rounded-full items-center"
             >
                 {/* {selectedCategory ? selectedCategory.name : 'Catégorie'} */}
-                <svg className="h-5 w-5 me-2" stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 20 20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd"></path></svg>
-                Toutes les Catégories
-                <svg className={`w-4 h-4 ml-2 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="h-5 w-5 me-2 rtl:rotate-180" stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 20 20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd"></path></svg>
+                {t('button')}
+                <svg className={`w-4 h-4 ms-2 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
             </button>
@@ -109,9 +111,9 @@ const AllCategories = ({
                             <LocalizedClientLink
                                 href="/store"
                                 onClick={handleSelect}
-                                className="w-full block text-left p-2 rounded-md hover:bg-gray-100"
+                                className="w-full block p-2 text-start rounded-md hover:bg-gray-100"
                             >
-                                Toutes les catégories
+                                {t('link')}
                             </LocalizedClientLink>
                         </li>
                          <hr className="my-1"/>

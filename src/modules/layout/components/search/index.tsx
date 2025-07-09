@@ -3,10 +3,12 @@
 import { StoreProductCategory } from "@medusajs/types";
 import Dropdown from "@modules/common/components/dropdown";
 import { useEffect, useState } from "react";
+import { useTranslations } from 'next-intl';
 
-export default function Search({ categories, className }) {
+export default function Search({ categories, className }: { categories: StoreProductCategory[], className?: string }) {
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategory, setSelectedCategory] = useState<StoreProductCategory | null>(null);
+    const t = useTranslations('common.search');
 
     // --- FORM SUBMISSION ---
     const handleSearch = (e: React.FormEvent) => {
@@ -22,7 +24,7 @@ export default function Search({ categories, className }) {
     };
 
     return (
-        <form onSubmit={handleSearch} className={`flex flex-1 max-w-lg ${ className }`}>
+        <form onSubmit={handleSearch} className={`flex rtl:flex-row-reverse flex-1 max-w-lg ${ className }`}>
             {/* Category Dropdown Component */}
             <Dropdown 
                 categories={categories}
@@ -36,8 +38,8 @@ export default function Search({ categories, className }) {
                     type="search"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="block p-3 w-full z-20 text-sm text-gray-900 bg-tertiary-50 rounded-r-full focus:outline-none"
-                    placeholder="Que recherchez-vous ?"
+                    className="block p-3 w-full z-20 text-sm text-gray-900 bg-tertiary-50 rounded-r-full focus:outline-none rtl:ps-16"
+                    placeholder={t('placeholder')}
                     required
                 />
                 {/* Submit Button */}

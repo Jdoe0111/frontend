@@ -6,6 +6,7 @@ import { mapKeys } from "lodash"
 import React, { useEffect, useMemo, useState } from "react"
 import AddressSelect from "../address-select"
 import CountrySelect from "../country-select"
+import { useTranslations } from 'next-intl';
 
 const ShippingAddress = ({
   customer,
@@ -18,6 +19,7 @@ const ShippingAddress = ({
   checked: boolean
   onChange: () => void
 }) => {
+  const t = useTranslations('checkout.shippingAddress');
   const [formData, setFormData] = useState<Record<string, any>>({
     "shipping_address.first_name": cart?.shipping_address?.first_name || "",
     "shipping_address.last_name": cart?.shipping_address?.last_name || "",
@@ -97,7 +99,7 @@ const ShippingAddress = ({
       {customer && (addressesInRegion?.length || 0) > 0 && (
         <Container className="mb-6 flex flex-col gap-y-4 p-5">
           <p className="text-small-regular">
-            {`Bonjour ${customer.first_name}, voulez-vous utiliser une de vos adresses enregistrées ?`}
+            {t('greeting', { name: customer.first_name })}
           </p>
           <AddressSelect
             addresses={customer.addresses}
@@ -112,7 +114,7 @@ const ShippingAddress = ({
       )}
       <div className="grid grid-cols-2 gap-4">
         <Input
-          label="Prénom"
+          label={t('first_name')}
           name="shipping_address.first_name"
           autoComplete="given-name"
           value={formData["shipping_address.first_name"]}
@@ -121,7 +123,7 @@ const ShippingAddress = ({
           data-testid="shipping-first-name-input"
         />
         <Input
-          label="Nom"
+          label={t('last_name')}
           name="shipping_address.last_name"
           autoComplete="family-name"
           value={formData["shipping_address.last_name"]}
@@ -130,7 +132,7 @@ const ShippingAddress = ({
           data-testid="shipping-last-name-input"
         />
         <Input
-          label="Adresse"
+          label={t('address')}
           name="shipping_address.address_1"
           autoComplete="address-line1"
           value={formData["shipping_address.address_1"]}
@@ -156,7 +158,7 @@ const ShippingAddress = ({
           data-testid="shipping-postal-code-input"
         /> */}
         <Input
-          label="Ville"
+          label={t('city')}
           name="shipping_address.city"
           autoComplete="address-level2"
           value={formData["shipping_address.city"]}
@@ -165,6 +167,7 @@ const ShippingAddress = ({
           data-testid="shipping-city-input"
         />
         <CountrySelect
+          placeholder={t('country')}
           name="shipping_address.country_code"
           autoComplete="country"
           region={cart?.region}
@@ -184,7 +187,7 @@ const ShippingAddress = ({
       </div>
       <div className="my-8">
         <Checkbox
-          label="L'adresse de facturation est la même que l'adresse de livraison"
+          label={t('same_as_billing')}
           name="same_as_billing"
           checked={checked}
           onChange={onChange}
@@ -193,18 +196,18 @@ const ShippingAddress = ({
       </div>
       <div className="grid grid-cols-2 gap-4 mb-4">
         <Input
-          label="E-mail"
+          label={t('email')}
           name="email"
           type="email"
-          title="Enter a valid email address."
+          title={t('email_title')}
           autoComplete="email"
-          value={formData.email}
+          value={(formData.email ?? '')}
           onChange={handleChange}
           required
           data-testid="shipping-email-input"
         />
         <Input
-          label="Téléphone"
+          label={t('phone')}
           name="shipping_address.phone"
           autoComplete="tel"
           value={formData["shipping_address.phone"]}

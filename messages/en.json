@@ -4,7 +4,19 @@
     "page_not_found": "Page not found",
     "send": "Send",
     "cancel": "Cancel",
-    "add": "Add"
+    "add": "Add",
+    "cart_totals": {
+      "discount": "Discount",
+      "gift_card": "Gift card",
+      "total": "Total"
+    },
+    "dropdown": { "category": "Category" },
+    "carousel": { "discover_now": "Discover Now" },
+    "native_select": { "select": "Select..." },
+    "line_item_unit_price": { "original": "Original" },
+    "line_item_price": { "original": "Original" },
+    "line_item_options": { "variant": "Variant" },
+    "search": { "placeholder": "What are you looking for?" }
   },
   "error": {
     "something_went_wrong": "Something went wrong",
@@ -31,8 +43,13 @@
     "details_description": "View your order"
   },
   "addresses": {
-    "title": "Shipping Addresses",
-    "description": "View and update your shipping addresses, you can add as many as you like. Saving your addresses will make them available during checkout."
+    "title": "Shipping Address",
+    "continue_to_delivery": "Continue to delivery",
+    "edit": "Edit",
+    "shipping_address": "Shipping Address",
+    "contact": "Contact",
+    "billing_address": "Billing Address",
+    "same_as_billing_delivery": "Billing- and delivery address are the same."
   },
   "contact": {
     "heading": "Contact us",
@@ -46,24 +63,44 @@
     "breadcrumb": "Home > Cart > Checkout",
     "view_cart": "View cart",
     "privacy_notice": "Your personal data will be used to process your order, support your experience on this site, and for other purposes described in our ",
-    "place_order": "Place order",
     "summary": {
       "in_cart": "In your Cart"
-    }
+    },
+    "shipping": {
+      "delivery": "Delivery",
+      "edit": "Edit",
+      "where_to_deliver": "Where would you like your order to be delivered?",
+      "continue_to_payment": "Continue to payment",
+      "method": "Method"
+    },
+    "shippingAddress": {
+      "greeting": "Hello {name}, would you like to use one of your saved addresses?",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "address": "Address",
+      "city": "City",
+      "same_as_billing": "Billing address is the same as shipping address",
+      "email": "Email",
+      "email_title": "Enter a valid email address.",
+      "phone": "Phone",
+      "country": "Country"
+    },
+    "payment": {
+      "title": "Payment",
+      "edit": "Edit",
+      "payment_method": "Payment method",
+      "gift_card": "Gift card",
+      "place_order": "Place order"
+    },
+    "country_select": { "country": "Country" }
   },
   "cart": {
-    "sign_in_prompt": {
-      "heading": "Already have an account?",
-      "subheading": "Sign in for a better experience.",
-      "sign_in": "Sign in"
-    },
+    "title": "Cart",
+    "description": "Your shopping cart page where you can review and edit products before checkout.",
     "empty": {
-      "heading": "Cart",
+      "heading": "Your cart is empty",
       "message": "You don't have anything in your cart. Let's change that, use the link below to start browsing our products.",
       "explore": "Explore products"
-    },
-    "item_select": {
-      "placeholder": "Select..."
     }
   },
   "categories": {
@@ -82,7 +119,17 @@
     "transfer_accepted_title": "Order transfered!",
     "transfer_accepted_success": "Order {id} has been successfully transfered to the new owner.",
     "transfer_accepted_error": "There was an error accepting the transfer. Please try again.",
-    "error_message": "Error message: {error}"
+    "error_message": "Error message: {error}",
+    "details": {
+      "delivery": "Delivery",
+      "shipping_address": "Shipping Address",
+      "contact": "Contact",
+      "method": "Method",
+      "payment": "Payment",
+      "payment_method": "Payment method",
+      "payment_details": "Payment details",
+      "paid_at": "paid at"
+    }
   },
   "collections": {
     "fallback_description": "{title} collection."
@@ -220,8 +267,18 @@
       "order_details": "Order details",
       "back_to_overview": "Back to overview",
       "thank_you": "Thank you!",
-      "order_success": "Your order was placed successfully.",
+      "order_success": "Your order has been placed successfully.",
       "summary": "Summary"
+    },
+    "details": {
+      "delivery": "Delivery",
+      "shipping_address": "Shipping Address",
+      "contact": "Contact",
+      "method": "Method",
+      "payment": "Payment",
+      "payment_method": "Payment method",
+      "payment_details": "Payment details",
+      "paid_at": "paid at"
     }
   },
   "brand_products": {
@@ -262,6 +319,39 @@
     },
     "top_bar": {
       "sign_in": "Sign In"
+    },
+    "promotions_btn": { "label": "Our Promotions" },
+    "user_menu": { "account": "My Account", "profile": "Profile" },
+    "all_categories": { "button": "All Categories", "link": "All categories" },
+    "shipping_card": {
+      "free_shipping": "Free shipping from 130 DH",
+      "conditions": "Shipping conditions:",
+      "casablanca_center": "Casablanca Center:",
+      "casablanca_center_shipping": "Free shipping from 130 DH",
+      "casablanca_region": "CASABLANCA REGION:",
+      "casablanca_region_shipping": "Free shipping from 220 DH",
+      "casablanca_region_fee": "(OR 20 DH delivery fee)",
+      "outside_casablanca": "OUTSIDE CASABLANCA:",
+      "outside_casablanca_shipping": "Free shipping from 449 DH",
+      "outside_casablanca_fee": "(OR 30 DH fee)"
+    },
+    "contact_card": { "expert_advice": "Get advice from our experts" },
+    "locale_switch": {
+      "en": "English (EN)",
+      "fr": "French (FR)",
+      "ar": "Arabic (AR)"
+    }
+  },
+  "products": {
+    "product_preview": {
+      "promo": "Promo",
+      "nouveau": "New"
+    }
+  },
+  "home": {
+    "offer_card": {
+      "discover_now": "Discover Now",
+      "from_price": "From {price} MAD"
     }
   }
 }

@@ -1,20 +1,22 @@
 "use client"
 
 import { getLocale } from "next-intl/server"
+import { useParams, usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
-
-const LOCALES = [
-    { code: "en", label: "English (EN)" },
-    { code: "fr", label: "French (FR)" },
-    { code: "ar", label: "Arabic (AR)" },
-]
+import { useTranslations } from 'next-intl';
 
 const LocaleSwitch = ({ className }: { className?: string }) => {
     const [open, setOpen] = useState(false)
     const [locale, setLocale] = useState<string | null>(null)
     const dropdownRef = useRef<HTMLDivElement>(null);
+    const t = useTranslations('layout.locale_switch');
+    const LOCALES = [
+        { code: "en", label: t('en') },
+        { code: "fr", label: t('fr') },
+        { code: "ar", label: t('ar') },
+    ];
     const handleLocaleChange = (locale: string) => {
-        document.cookie = `lng=${ locale }`
+        document.cookie = `lng=${ locale }; path=/ma`
         setLocale(locale)
         setOpen(false)
         window.location.reload()
@@ -33,7 +35,6 @@ const LocaleSwitch = ({ className }: { className?: string }) => {
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
     return (
-        locale &&
         <div ref={ dropdownRef } className={`relative z-50 text-current ${ className }`}>
             <button type="button" className="inline-flex items-center font-medium justify-center px-4 py-2 text-sm rounded-lg cursor-pointer hover:bg-[#0001] transition-colors" onClick={ () => setOpen(prev => !prev) }>
                 { locale?.toUpperCase() }

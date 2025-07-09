@@ -2,6 +2,7 @@
 
 import { convertToLocale } from "@lib/util/money"
 import React from "react"
+import { useTranslations } from 'next-intl';
 
 type CartTotalsProps = {
   totals: {
@@ -17,6 +18,7 @@ type CartTotalsProps = {
 }
 
 const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
+  const t = useTranslations('common.cart_totals');
   const {
     currency_code,
     total,
@@ -40,7 +42,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
         </div> */}
         {!!discount_total && (
           <div className="flex items-center justify-between">
-            <span className="font-bold">Remise</span>
+            <span className="font-bold">{t('discount')}</span>
             <span
               className="text-ui-fg-interactive"
               data-testid="cart-discount"
@@ -65,7 +67,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
         </div> */}
         {!!gift_card_total && (
           <div className="flex items-center justify-between">
-            <span>Gift card</span>
+            <span>{t('gift_card')}</span>
             <span
               className="text-ui-fg-interactive"
               data-testid="cart-gift-card-amount"
@@ -82,7 +84,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
         <div className="h-px w-full border-b border-gray-200 my-4" /> : null
       }
       <div className="flex items-center justify-between text-ui-fg-base mb-2 txt-medium ">
-        <span className="font-bold">Total</span>
+        <span className="font-bold">{t('total')}</span>
         <span
           className="txt-xlarge-plus"
           data-testid="cart-total"

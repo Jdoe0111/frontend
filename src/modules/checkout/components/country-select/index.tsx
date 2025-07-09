@@ -1,4 +1,5 @@
 import { forwardRef, useImperativeHandle, useMemo, useRef } from "react"
+import { useTranslations } from 'next-intl';
 
 import NativeSelect, {
   NativeSelectProps,
@@ -11,6 +12,8 @@ const CountrySelect = forwardRef<
     region?: HttpTypes.StoreRegion
   }
 >(({ placeholder = "Country", region, defaultValue, ...props }, ref) => {
+  const t = useTranslations('checkout.country_select');
+  const placeholderText = placeholder === "Country" ? t('country') : placeholder;
   const innerRef = useRef<HTMLSelectElement>(null)
 
   useImperativeHandle<HTMLSelectElement | null, HTMLSelectElement | null>(
@@ -32,7 +35,7 @@ const CountrySelect = forwardRef<
   return (
     <NativeSelect
       ref={innerRef}
-      placeholder={placeholder}
+      placeholder={placeholderText}
       defaultValue={defaultValue}
       {...props}
     >

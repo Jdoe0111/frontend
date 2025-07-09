@@ -7,6 +7,7 @@ import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
+import { useTranslations } from 'next-intl';
 
 export default function ProductPreview({
   product,
@@ -32,6 +33,8 @@ export default function ProductPreview({
     product,
   })
 
+  const t = useTranslations('products.product_preview');
+
   return (
     <LocalizedClientLink href={`/products/${product.handle}`} className="group">
       <div data-testid="product-wrapper">
@@ -56,8 +59,8 @@ export default function ProductPreview({
                     <img src={ product.thumbnail || "#" } alt="Product" className="max-w-full max-h-full h-full object-contain rounded-xl" />
                     {
                       isPromotion
-                      ? <span className="absolute start-2 top-2 bg-red-500 text-white text-xs rounded-full font-semibold py-1 px-2">PROMO</span>
-                      : <span className="absolute start-2 top-2 bg-secondary-70 text-white text-xs rounded-full font-semibold py-1 px-2">NOUVEAU</span>
+                      ? <span className="absolute start-2 top-2 bg-red-500 text-white text-xs rounded-full font-semibold py-1 px-2">{t('promo')}</span>
+                      : <span className="absolute start-2 top-2 bg-secondary-70 text-white text-xs rounded-full font-semibold py-1 px-2">{t('nouveau')}</span>
                     }
                 </div>
                 {/* category */}

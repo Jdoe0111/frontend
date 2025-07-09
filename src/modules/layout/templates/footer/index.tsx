@@ -37,7 +37,7 @@ const Footer = async () => {
           </div>
           <div>
             <h4 className="text-base mb-2 font-bold">{t('contact_us')}</h4>
-            <p className="text-mute">{ phone }</p>
+            <p className="text-mute rtl:text-end" style={{ direction: "ltr" }}>{ phone }</p>
             <p className="text-mute">{ email }</p>
           </div>
           <div>

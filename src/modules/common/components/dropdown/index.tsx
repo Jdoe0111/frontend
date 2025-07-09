@@ -2,6 +2,7 @@
 
 import { StoreProductCategory } from "@medusajs/types";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from 'next-intl';
 
 const RecursiveCategoryItem = ({ 
     category, 
@@ -27,7 +28,7 @@ const RecursiveCategoryItem = ({
         <li className="list-none text-sm">
             <div className="flex items-center justify-between p-2 rounded-md hover:bg-gray-100">
                 {/* Button to select the category */}
-                <button type="button" onClick={handleSelect} className="flex-grow text-left">
+                <button type="button" onClick={handleSelect} className="flex-grow text-start">
                     {category.name}
                 </button>
                 
@@ -48,7 +49,7 @@ const RecursiveCategoryItem = ({
             
             {/* Recursive rendering of children */}
             {hasChildren && isExpanded && (
-                <ul className="pl-4 border-l-2 border-gray-200 ml-2">
+                <ul className="pl-4 border-l-2 border-gray-200 ms-2">
                     {category.category_children.map((child) => (
                         <RecursiveCategoryItem 
                             key={child.id} 
@@ -76,6 +77,7 @@ const Dropdown = ({
 }) => {
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
+    const t = useTranslations('common.dropdown');
 
     // Close dropdown on click outside
     useEffect(() => {
@@ -107,10 +109,10 @@ const Dropdown = ({
                 onClick={() => setIsOpen(!isOpen)}
                 className="flex items-center justify-center h-full px-4 text-sm font-medium text-gray-700 bg-tertiary-50 rounded-l-full hover:bg-gray-200 w-auto"
             >
-                <span className="truncate flex-grow text-left">
-                    {selectedCategory ? selectedCategory.name : 'Catégorie'}
+                <span className="truncate flex-grow text-start">
+                    {selectedCategory ? selectedCategory.name : t('category')}
                 </span>
-                <svg className={`w-4 h-4 ml-2 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className={`w-4 h-4 ms-2 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
             </button>
@@ -124,9 +126,9 @@ const Dropdown = ({
                             <button 
                                 type="button" 
                                 onClick={clearSelection} 
-                                className="w-full text-left p-2 rounded-md hover:bg-gray-100"
+                                className="w-full text-start p-2 rounded-md hover:bg-gray-100"
                             >
-                                Catégorie
+                                {t('category')}
                             </button>
                         </li>
                          <hr className="my-1"/>
