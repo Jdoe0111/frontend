@@ -16,14 +16,14 @@ const LocaleSwitch = ({ className }: { className?: string }) => {
         { code: "ar", label: t('ar') },
     ];
     const handleLocaleChange = (locale: string) => {
-        document.cookie = `lng=${ locale }; path=/ma`
+        document.cookie = `lang=${ locale }; path=/`
         setLocale(locale)
         setOpen(false)
         window.location.reload()
     }
     useEffect(() => {
         (async () => {
-            const locale = document.cookie.match(/lng=(\w{2})/)?.[1] || "fr"
+            const locale = document.cookie.match(/lang=(\w{2})/)?.[1] || "fr"
             setLocale(locale)
         })()
         const handleClickOutside = (event: MouseEvent) => {

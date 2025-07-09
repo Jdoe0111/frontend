@@ -5,6 +5,7 @@ import { Text } from "@medusajs/ui"
 import InteractiveLink from "@modules/common/components/interactive-link"
 import SectionSlider from "@modules/common/components/section-slider"
 import ProductPreview from "@modules/products/components/product-preview"
+import { getLocale } from "next-intl/server"
 
 export default async function ProductRail({
   collection,
@@ -19,7 +20,7 @@ export default async function ProductRail({
     regionId: region.id,
     queryParams: {
       collection_id: collection.id,
-      fields: "*variants.calculated_price,*categories",
+      fields: "*variants.calculated_price,*categories,*product_translations,*product_translations.*",
     },
   })
 
@@ -27,12 +28,13 @@ export default async function ProductRail({
     return null
   }
   const isPromotion = collection.handle === "promotions"
+  const locale = await getLocale()
   return (
     <SectionSlider title={ collection.title } slidesLength={ pricedProducts.length }>
         {
           pricedProducts &&
           pricedProducts.map(product =>
-            <ProductPreview key={ product.id } product={product} region={region} isFeatured isPromotion={ isPromotion }/>
+            <ProductPreview key={ product.id } product={product} region={region} isFeatured isPromotion={ isPromotion } locale={ locale }/>
           )
         }
     </SectionSlider>

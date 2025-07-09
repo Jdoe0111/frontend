@@ -1,6 +1,7 @@
 import { listProducts } from "@lib/data/products"
 import { HttpTypes } from "@medusajs/types"
 import Tabs from "./tabs"
+import { getLocale } from "next-intl/server"
 
 const categories = [
     "Soins du corps",
@@ -20,12 +21,12 @@ const CategoryRail = async ({ collection, region }: { collection: HttpTypes.Stor
         regionId: region.id,
         queryParams: {
         collection_id: collection.id,
-        fields: "*variants.calculated_price,*categories",
+        fields: "*variants.calculated_price,*categories,*product_translations,*product_translations.*",
         },
     })
-    
+    const locale = await getLocale()
     return (
-        <Tabs products={ products }/>
+        <Tabs products={ products } locale={ locale }/>
     )
 }
 

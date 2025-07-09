@@ -3,7 +3,7 @@
 import ProductPreview from "@modules/products/components/product-preview"
 import { useEffect, useState } from "react"
 
-const Tabs = ({ products }) => {
+const Tabs = ({ products, locale }) => {
     const categories: string[] = Array.from(new Set(products.map(product => product.categories?.[0].name)))
     const [selectedCategory, setSelectedCategory] = useState()
     const [cateProducts, setCateProducts] = useState([])
@@ -37,7 +37,7 @@ const Tabs = ({ products }) => {
                 {
                     cateProducts &&
                     cateProducts.map(product =>
-                        <ProductPreview key={ product.id } product={ product }/>
+                        <ProductPreview key={ product.id } product={ product } locale={ locale }/>
                     )
                 }
             </div>

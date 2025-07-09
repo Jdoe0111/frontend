@@ -11,6 +11,7 @@ import { useParams, useRouter } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
 import MobileActions from "./mobile-actions"
+import { useTranslations } from 'next-intl';
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
@@ -31,6 +32,7 @@ export default function ProductActions({
   product,
   disabled,
 }: ProductActionsProps) {
+  const t = useTranslations('review_form');
   const [options, setOptions] = useState<Record<string, string | undefined>>({})
   const [isAdding, setIsAdding] = useState(false)
   const [quantity, setQuantity] = useState(1)
@@ -179,10 +181,10 @@ export default function ProductActions({
           data-testid="add-product-button"
         >
           {!selectedVariant && !options
-            ? "Select variant"
+            ? t('select_variant')
             : !inStock || !isValidVariant
-            ? "Out of stock"
-            : "AJOUTER AU PANIER"}
+            ? t('out_of_stock')
+            : t('add_to_cart')}
         </Button>
         <Button
           onClick={handleBuyNow}
@@ -198,10 +200,10 @@ export default function ProductActions({
           data-testid="add-product-button"
         >
           {!selectedVariant && !options
-            ? "Select variant"
+            ? t('select_variant')
             : !inStock || !isValidVariant
-            ? "Out of stock"
-            : "ACHETER MAINTENANT"}
+            ? t('out_of_stock')
+            : t('buy_now')}
         </Button>
         {/* <MobileActions
           product={product}

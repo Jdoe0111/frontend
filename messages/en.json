@@ -371,6 +371,18 @@
     "no_reviews": "No reviews yet!",
     "see_all": "SEE ALL",
     "faq_title": "Frequently Asked Questions",
-    "see_all_faq": "SEE ALL"
+    "see_all_faq": "SEE ALL",
+    "breadcrumb_home": "Home",
+    "breadcrumb_products": "Products",
+    "in_stock": "In stock",
+    "product_description": "Product Description",
+    "free_shipping": "Free shipping over 499 Dhs",
+    "easy_returns": "Easy and free returns",
+    "support_24_7": "24/7 Support Available",
+    "protected_100": "100% Protected",
+    "select_variant": "Select variant",
+    "out_of_stock": "Out of stock",
+    "add_to_cart": "ADD TO CART",
+    "buy_now": "BUY NOW"
   }
 }

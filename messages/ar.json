@@ -383,6 +383,18 @@
     "no_reviews": "لا توجد تقييمات بعد!",
     "see_all": "عرض الكل",
     "faq_title": "الأسئلة الشائعة",
-    "see_all_faq": "عرض الكل"
+    "see_all_faq": "عرض الكل",
+    "breadcrumb_home": "الرئيسية",
+    "breadcrumb_products": "المنتجات",
+    "in_stock": "متوفر",
+    "product_description": "وصف المنتج",
+    "free_shipping": "شحن مجاني لأكثر من 499 درهم",
+    "easy_returns": "إرجاع سهل ومجاني",
+    "support_24_7": "دعم متوفر 24/7",
+    "protected_100": "محمي 100%",
+    "select_variant": "اختر النوع",
+    "out_of_stock": "غير متوفر في المخزون",
+    "add_to_cart": "أضف إلى السلة",
+    "buy_now": "اشتري الآن"
   }
 }

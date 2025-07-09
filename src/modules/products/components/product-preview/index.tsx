@@ -13,11 +13,13 @@ export default function ProductPreview({
   product,
   isFeatured,
   isPromotion,
+  locale,
   region,
 }: {
   product: HttpTypes.StoreProduct
   isFeatured?: boolean
   isPromotion?: boolean
+  locale?: string
   region: HttpTypes.StoreRegion
 }) {
   // const pricedProduct = await listProducts({
@@ -32,9 +34,9 @@ export default function ProductPreview({
   const { cheapestPrice } = getProductPrice({
     product,
   })
-
   const t = useTranslations('products.product_preview');
-
+  const productInfo = locale === "fr" ? product : product.product_translations?.filter(product => product?.locale === locale)?.[0] || {}
+  const catTranslation = JSON.parse(product.categories?.[0].metadata?.translation || "{}")?.[locale]
   return (
     <LocalizedClientLink href={`/products/${product.handle}`} className="group">
       <div data-testid="product-wrapper">
@@ -64,9 +66,9 @@ export default function ProductPreview({
                     }
                 </div>
                 {/* category */}
-                <span className="text-sm text-secondary-70 mb-1">{ product.categories?.[0]?.name }</span>
+                <span className="text-sm text-secondary-70 mb-1">{ catTranslation?.title || product.categories?.[0]?.name }</span>
                 {/* title */}
-                <p className="text-body font-semibold mb-5">{ product.title }</p>
+                <p className="text-body font-semibold mb-5">{ productInfo.title }</p>
                 {/* price */}
                 <span className="text-sm text-secondary-70">{ product.variants?.[0]?.calculated_price?.original_amount } { `${product.variants?.[0]?.calculated_price?.currency_code}`.toUpperCase() }</span>
             </div>
