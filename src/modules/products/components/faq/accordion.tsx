@@ -3,10 +3,12 @@
 import Minus from "@modules/common/icons/Minus"
 import Plus from "@modules/common/icons/Plus"
 import { useRef, useState } from "react"
+import { useTranslations } from 'next-intl';
 
 const MAX_ITEMS = 5
 
-const Accordion = ({ items }) => {
+const Accordion = ({ items, locale }) => {
+    const t = useTranslations('review_form');
     const [faqs, setFaqs] = useState(items.slice(0, MAX_ITEMS))
     const [target, setTarget] = useState(null)
     const handleOpen = (id: string) => setTarget(prev => prev === id ? null : id)
@@ -26,13 +28,13 @@ const Accordion = ({ items }) => {
                                         : <Plus />
                                     }
                                     <span className="font-bold">
-                                        { item.question }
+                                        { item[`question${ locale !== "fr" ? `_${ locale }` : '' }`] }
                                     </span>
                                 </div>
                             </button>
                             <div className={`${ target === item.id ? "max-h-fit" : "max-h-0" } overflow-hidden`}>
                                 <div className="px-6 py-3 text-mute">
-                                    <p>{ item.answer }</p>
+                                    <p>{ item[`answer${ locale !== "fr" ? `_${ locale }` : '' }`] }</p>
                                 </div>
                             </div>
                         </div>
@@ -41,7 +43,7 @@ const Accordion = ({ items }) => {
             </div>
             {
                 items.length > faqs.length &&
-                <button className="px-4 py-2 mt-8 mx-auto block border border-body rounded-full text-sm font-bold" onClick={ handleShowAll }>VOIR TOUT</button>
+                <button className="px-4 py-2 mt-8 mx-auto block border border-body rounded-full text-sm font-bold" onClick={ handleShowAll }>{t('see_all_faq')}</button>
             }
         </>
     )

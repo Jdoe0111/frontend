@@ -358,5 +358,24 @@
       "discover_now": "Découvrir Maintenant",
       "from_price": "À partir de {price} MAD"
     }
+  },
+  "review_form": {
+    "title": "Laisser un avis",
+    "rating_label": "Votre évaluation *",
+    "title_label": "Titre de votre avis *",
+    "title_placeholder": "Donnez un titre à votre avis",
+    "content_label": "Votre avis *",
+    "content_placeholder": "Partagez votre expérience avec ce produit...",
+    "full_name_label": "Votre nom *",
+    "full_name_placeholder": "Votre nom",
+    "email_label": "Votre email *",
+    "email_placeholder": "Votre email",
+    "submit": "Publier l'avis",
+    "success_message": "Votre avis a été envoyé avec succès.",
+    "reviews_title": "Avis Clients",
+    "no_reviews": "Aucun avis pour le moment !",
+    "see_all": "VOIR TOUT",
+    "faq_title": "Questions Fréquemment Posées",
+    "see_all_faq": "VOIR TOUT"
   }
 }

@@ -2,6 +2,7 @@
 
 import { sdk } from '@lib/config'
 import { useState } from 'react'
+import { useTranslations } from 'next-intl';
 
 interface ReviewData {
   rating: number
@@ -13,6 +14,7 @@ interface ReviewData {
 }
 
 const ReviewForm = ({ productId }: { productId: string }) => {
+  const t = useTranslations('review_form');
   const [formData, setFormData] = useState<ReviewData>({
     rating: 0,
     title: '',
@@ -36,7 +38,7 @@ const ReviewForm = ({ productId }: { productId: string }) => {
       method: "POST",
       body: formData
     })
-    setMessage("Your review was sent successfully.")
+    setMessage(t('success_message'))
     // Reset form
     setFormData({
       rating: 0,
@@ -89,7 +91,7 @@ const ReviewForm = ({ productId }: { productId: string }) => {
       {/* Star Rating */}
       <div>
         <label className="block text-sm font-medium text-tertiary-90 mb-2">
-          Votre évaluation *
+          {t('rating_label')}
         </label>
         <div className="flex gap-1">
           {renderStars()}
@@ -104,7 +106,7 @@ const ReviewForm = ({ productId }: { productId: string }) => {
       {/* Title Input */}
       <div>
         <label htmlFor="title" className="block text-sm font-medium text-tertiary-90 mb-2">
-          Titre de votre avis *
+          {t('title_label')}
         </label>
         <input
           type="text"
@@ -112,7 +114,7 @@ const ReviewForm = ({ productId }: { productId: string }) => {
           value={formData.title}
           onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
           className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
-          placeholder="Donnez un titre à votre avis"
+          placeholder={t('title_placeholder')}
           required
         />
       </div>
@@ -120,7 +122,7 @@ const ReviewForm = ({ productId }: { productId: string }) => {
       {/* Review Textarea */}
       <div>
         <label htmlFor="content" className="block text-sm font-medium text-tertiary-90 mb-2">
-          Votre avis *
+          {t('content_label')}
         </label>
         <textarea
           id="content"
@@ -128,7 +130,7 @@ const ReviewForm = ({ productId }: { productId: string }) => {
           value={formData.content}
           onChange={(e) => setFormData(prev => ({ ...prev, content: e.target.value }))}
           className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm resize-vertical"
-          placeholder="Partagez votre expérience avec ce produit..."
+          placeholder={t('content_placeholder')}
           required
         />
       </div>
@@ -137,7 +139,7 @@ const ReviewForm = ({ productId }: { productId: string }) => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label htmlFor="full_name" className="block text-sm font-medium text-tertiary-90 mb-2">
-            Votre nom *
+            {t('full_name_label')}
           </label>
           <input
             type="text"
@@ -145,14 +147,14 @@ const ReviewForm = ({ productId }: { productId: string }) => {
             value={formData.full_name}
             onChange={(e) => setFormData(prev => ({ ...prev, full_name: e.target.value }))}
             className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
-            placeholder="Votre nom"
+            placeholder={t('full_name_placeholder')}
             required
           />
         </div>
 
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-tertiary-90 mb-2">
-            Votre email *
+            {t('email_label')}
           </label>
           <input
             type="email"
@@ -160,7 +162,7 @@ const ReviewForm = ({ productId }: { productId: string }) => {
             value={formData.email}
             onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
             className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm"
-            placeholder="Votre email"
+            placeholder={t('email_placeholder')}
             required
           />
         </div>
@@ -172,7 +174,7 @@ const ReviewForm = ({ productId }: { productId: string }) => {
           type="submit"
           className="w-72 mx-auto block bg-secondary-70 text-white py-3 px-4 rounded-md hover:bg-secondary-90 transition-colors duration-200 font-medium"
         >
-          Publier l'avis
+          {t('submit')}
         </button>
       </div>
     </form>

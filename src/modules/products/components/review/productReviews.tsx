@@ -1,13 +1,15 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from 'next-intl';
 
 const ProductReviews = ({ reviews, count, limit }) => {
+    const t = useTranslations('review_form');
     const [_reviews, setReviews] = useState(reviews.slice(0, limit))
     const handleClick = () => setReviews(reviews)
     return (
         <div className="mb-4">
-            <h2 className="text-2xl font-bold text-center mb-8">Avis Clients</h2>
+            <h2 className="text-2xl font-bold text-center mb-8">{t('reviews_title')}</h2>
             {
                 count > 0 ?
                 _reviews.map(review =>
@@ -33,11 +35,11 @@ const ProductReviews = ({ reviews, count, limit }) => {
                         <p className="text-sm text-gray-500">{ review.content }</p>
                     </div>
                 ) :
-                <p>No reviews yet!</p>
+                <p>{t('no_reviews')}</p>
             }
             {
                 count > _reviews.length &&
-                <button className="px-4 py-2 mx-auto block border border-body rounded-full text-sm font-bold" onClick={ handleClick }>VOIR TOUT</button>
+                <button className="px-4 py-2 mx-auto block border border-body rounded-full text-sm font-bold" onClick={ handleClick }>{t('see_all')}</button>
             }
         </div>
     )

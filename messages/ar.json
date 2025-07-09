@@ -365,5 +365,24 @@
       "discover_now": "اكتشف الآن",
       "from_price": "ابتداءً من {price} درهم"
     }
+  },
+  "review_form": {
+    "title": "اترك تقييمًا",
+    "rating_label": "تقييمك *",
+    "title_label": "عنوان التقييم *",
+    "title_placeholder": "أضف عنوانًا لتقييمك",
+    "content_label": "مراجعتك *",
+    "content_placeholder": "شارك تجربتك مع هذا المنتج...",
+    "full_name_label": "اسمك *",
+    "full_name_placeholder": "اسمك",
+    "email_label": "بريدك الإلكتروني *",
+    "email_placeholder": "بريدك الإلكتروني",
+    "submit": "إرسال التقييم",
+    "success_message": "تم إرسال تقييمك بنجاح.",
+    "reviews_title": "تقييمات العملاء",
+    "no_reviews": "لا توجد تقييمات بعد!",
+    "see_all": "عرض الكل",
+    "faq_title": "الأسئلة الشائعة",
+    "see_all_faq": "عرض الكل"
   }
 }
