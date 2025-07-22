@@ -12,6 +12,7 @@ type ColorScheme = 'primary' | 'secondary'
 interface OfferCardProps {
   offer: Product
   colorScheme: ColorScheme
+  locale: string
 }
 
 const style = {
@@ -29,7 +30,7 @@ const style = {
     },
 }
 
-const OfferCard = ({ offer, colorScheme }: OfferCardProps) => {
+const OfferCard = ({ offer, colorScheme, locale }: OfferCardProps) => {
     const t = useTranslations('home.offer_card');
     return (
         <div 
@@ -39,7 +40,7 @@ const OfferCard = ({ offer, colorScheme }: OfferCardProps) => {
                 <span className={`${ style[colorScheme].priceBg } text-xs font-semibold text-white rounded-full py-1 px-2`}>
                     {t('from_price', { price: offer?.price })}
                 </span>
-                <p className="text-xs font-bold text-white capitalize">{ offer?.title }</p>
+                <p className="text-xs font-bold text-white capitalize">{ offer?.[`${ locale !== "fr" ? `title_${ locale }` : "title" }`] }</p>
                 <button type="button" className={`bg-white py-1.5 px-4 rounded-full flex items-center text-xs font-bold ${ style[colorScheme].btnText }`}>
                     {t('discover_now')}
                     <svg className="w-2.5 h-2.5 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">

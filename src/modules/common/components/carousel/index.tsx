@@ -13,9 +13,10 @@ interface Slide {
 
 interface CarouselProps {
     slides: Slide[]
+    locale: string
 }
 
-const Carousel = ({ slides }: CarouselProps) => {
+const Carousel = ({ slides, locale }: CarouselProps) => {
     const maxIndex = slides.length - 1
     const [currentIndex, setCurrentIndex] = useState<number>(0)
     const t = useTranslations('common.carousel');
@@ -28,17 +29,17 @@ const Carousel = ({ slides }: CarouselProps) => {
                 {
                     slides.map((slide, index) =>
                         <div key={ slide.id } className={`absolute px-4 md:px-16 flex items-center transition-all duration-300 ease-in-out h-full min-w-full ${ index === currentIndex ? "translate-x-0" : index < currentIndex ? "-translate-x-full" : "translate-x-full" }`}>
-                            <div className="md:flex items-center gap-8">
+                            <div className="md:flex items-center gap-8 w-full">
                                 <div className="order-2 mb-4 md:mb-0 flex-1 overflow-hidden">
                                     <img src={ slide.image } className="min-h-full min-w-full rounded-md"/>
                                 </div>
-                                <div className="order-1 flex-1">
-                                    <div className="flex flex-col justify-center text-white">
-                                        <h2 className="text-2xl lg:text-3xl font-bold mb-4 uppercase">
-                                            { slide.title }
+                                <div className="order-1 flex-1 w-full">
+                                    <div className="flex flex-col justify-center w-full text-white">
+                                        <h2 className="text-2xl lg:text-3xl min-w-full font-bold mb-4 uppercase">
+                                            { `${ locale !== "fr" ? slide[`title_${ locale }`] : slide.title }` }
                                         </h2>
                                         <p className="mb-6 text-sm lg:text-base leading-relaxed">
-                                            { slide.description }
+                                            { `${ locale !== "fr" ? slide[`description_${ locale }`] : slide.description }` }
                                         </p>
                                         <button className="flex mb-4 md:mb-0 items-center justify-center bg-secondary-70 text-white px-6 py-2 w-full rounded-full font-semibold self-start">
                                             {t('discover_now')}
