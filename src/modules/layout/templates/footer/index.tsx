@@ -9,9 +9,9 @@ const Footer = async () => {
   const t = await getTranslations('layout.footer');
   const { socials } = await sdk.client.fetch("/store/socials")
   const socialMedia = socials.filter(social => SOCIAL_MEDIA.includes(social.name.toLowerCase()))
-  const [{ value: phone }] = socials.filter(social => social.name === "phone")
-  const [{ value : email }] = socials.filter(social => social.name === "email")
-  const [{ value : address }] = socials.filter(social => social.name === "address")
+  const [{ value: phone } = { value: "" }] = socials.filter(social => social.name === "phone")
+  const [{ value : email } = { value: "" }] = socials.filter(social => social.name === "email")
+  const [{ value : address } = { value: "" }] = socials.filter(social => social.name === "address")
 
   return (
     <footer className="w-full">

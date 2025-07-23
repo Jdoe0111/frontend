@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 const ContactCard = async ({ className }: { className?: string }) => {
     const t = await getTranslations('layout.contact_card');
     const { socials }: { socials: { name: string; value: string }[] } = await sdk.client.fetch("/store/socials")
-    const [{ value: whatsapp }, { value: phone }] = socials.filter((social: { name: string }) => ["whatsapp", "phone"].includes(social.name.toLowerCase()))
+    const [{ value: whatsapp } = { value: "" }, { value: phone } = { value: "" }] = socials.filter((social: { name: string }) => ["whatsapp", "phone"].includes(social.name.toLowerCase()))
     return (
         <div className={`border border-secondary-20 bg-secondary-0 rounded-lg p-2 ${ className }`}>
             <p className="text-xs mb-1">{t('expert_advice')}</p>
