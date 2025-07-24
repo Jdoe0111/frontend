@@ -19,7 +19,7 @@ export default async function ProductRail({
   } = await listProducts({
     regionId: region.id,
     queryParams: {
-      collection_id: collection.id,
+      collection_id: collection?.id,
       fields: "*variants.calculated_price,*categories,*product_translations,*product_translations.*",
     },
   })
@@ -27,10 +27,10 @@ export default async function ProductRail({
   if (!pricedProducts) {
     return null
   }
-  const isPromotion = collection.handle === "promotions"
+  const isPromotion = collection?.handle === "promotions"
   const locale = await getLocale()
   return (
-    <SectionSlider title={ collection.title } slidesLength={ pricedProducts.length }>
+    <SectionSlider title={ collection?.title } slidesLength={ pricedProducts.length }>
         {
           pricedProducts &&
           pricedProducts.map(product =>

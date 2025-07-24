@@ -14,6 +14,7 @@ const Promotions = async ({ params }: { params: Promise<{ countryCode: string }>
         return null
     }
     return (
+        collections.length > 0 &&
         <div className="max-w-screen-lg mx-auto px-4 py-8">
             <ProductRail collection={ collections[0] } region={ region }/>
             <OffersRail region={ region } />

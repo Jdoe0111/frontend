@@ -68,7 +68,7 @@ export default function ProductPreview({
                 {/* category */}
                 <span className="text-sm text-secondary-70 mb-1">{ catTranslation?.title || product.categories?.[0]?.name }</span>
                 {/* title */}
-                <p className="text-body font-semibold mb-5">{ productInfo.title }</p>
+                <p className="text-body font-semibold mb-5">{ productInfo?.title }</p>
                 {/* price */}
                 <span className="text-sm text-secondary-70">{ product.variants?.[0]?.calculated_price?.original_amount } { `${product.variants?.[0]?.calculated_price?.currency_code}`.toUpperCase() }</span>
             </div>

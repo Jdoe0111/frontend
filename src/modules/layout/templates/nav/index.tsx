@@ -32,7 +32,7 @@ export default async function Nav() {
             <nav className="bg-white relative z-[49]">
                 <div className="max-w-screen-lg flex items-center md:block mx-auto p-4">
                     <div className="w-full flex flex-wrap items-center justify-between">
-                        <a href="#" className="text-lg font-semibold">
+                        <a href="/" className="text-lg font-semibold">
                             <img src="/images/logo.svg" alt="Logo" className="max-h-11"/>
                         </a>
                         <Search className="hidden md:flex" categories={ categories }/>
