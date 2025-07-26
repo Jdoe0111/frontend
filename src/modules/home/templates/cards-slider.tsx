@@ -35,7 +35,7 @@ const CardsSlider = ({ title, slidesLength,  slidesPerView, children }: SectionS
         
     }, [slides])
     return (
-        <div className="relative max-w-screen-lg mx-auto px-4">
+        <div className="relative max-w-screen-lg mx-auto px-4 py-1">
             <div className="flex items-center justify-between">
                 {
                     title &&
