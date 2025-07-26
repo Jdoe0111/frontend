@@ -14,13 +14,13 @@ export default function ProductPreview({
   isFeatured,
   isPromotion,
   locale,
-  region,
+  // region,
 }: {
   product: HttpTypes.StoreProduct
   isFeatured?: boolean
   isPromotion?: boolean
   locale?: string
-  region: HttpTypes.StoreRegion
+  // region: HttpTypes.StoreRegion
 }) {
   // const pricedProduct = await listProducts({
   //   regionId: region.id,

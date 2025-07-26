@@ -17,7 +17,7 @@ export default async function FeaturedProducts({
     return (
       <>
         <li key={ 0 }>
-          <CategoryRail collection={popularProducts} region={region} />
+          <CategoryRail />
         </li>
         <li key={ 1 }>
           <OffersRail region={ region } />
