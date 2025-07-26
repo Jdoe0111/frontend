@@ -36,7 +36,7 @@ export default function ProductPreview({
   })
   const t = useTranslations('products.product_preview');
   const productInfo = locale === "fr" ? product : product.product_translations?.filter(product => product?.locale === locale)?.[0] || {}
-  const catTranslation = JSON.parse(product.categories?.[0].metadata?.translation || "{}")?.[locale]
+  const catTranslation = JSON.parse(product.categories?.[0]?.metadata?.translation || "{}")?.[locale]
   return (
     <LocalizedClientLink href={`/products/${product.handle}`} className="group">
       <div data-testid="product-wrapper">

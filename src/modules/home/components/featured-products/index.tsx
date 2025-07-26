@@ -23,10 +23,10 @@ export default async function FeaturedProducts({
           <OffersRail region={ region } />
         </li>
         <li key={ 2 }>
-          <ProductRail collection={popularProducts} region={region} />
+          <ProductRail title={"popular_products"} collection={popularProducts} region={region} />
         </li>
         <li key={ 3 }>
-          <ProductRail collection={bestSells} region={region} />
+          <ProductRail title={"best_sells"} collection={bestSells} region={region} />
         </li>
       </>
     )

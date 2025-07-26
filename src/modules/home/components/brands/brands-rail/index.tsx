@@ -3,6 +3,7 @@ import { HttpTypes } from "@medusajs/types"
 
 // import ProductPreview from "@modules/brands/components/product-preview"
 import SectionSlider from "@modules/common/components/section-slider"
+import { getTranslations } from "next-intl/server"
 
 export default async function BrandsRail({
   region,
@@ -10,14 +11,14 @@ export default async function BrandsRail({
   region: HttpTypes.StoreRegion
 }) {
   const { brands } = await listBrands()
-
+  const t = await getTranslations("home")
   if (!brands) {
     return null
   }
   
   if (brands.length === 0) return null
   return (
-    <SectionSlider title={ "Nos Marques" } slidesLength={ brands.length }>
+    <SectionSlider title={ t("brands") } slidesLength={ brands.length }>
         {
             brands.map(brand =>
               <a key={ brand.id } href={ `/brands/${ brand.id }` }>

@@ -5,15 +5,18 @@ import { Text } from "@medusajs/ui"
 import InteractiveLink from "@modules/common/components/interactive-link"
 import SectionSlider from "@modules/common/components/section-slider"
 import ProductPreview from "@modules/products/components/product-preview"
-import { getLocale } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 
 export default async function ProductRail({
   collection,
+  title,
   region,
 }: {
   collection: HttpTypes.StoreCollection
+  title?: string
   region: HttpTypes.StoreRegion
 }) {
+  const t = await getTranslations("home")
   const {
     response: { products: pricedProducts },
   } = await listProducts({
@@ -31,7 +34,7 @@ export default async function ProductRail({
   const locale = await getLocale()
   if (pricedProducts.length === 0) return null
   return (
-    <SectionSlider title={ collection?.title } slidesLength={ pricedProducts.length }>
+    <SectionSlider title={ t(title) } slidesLength={ pricedProducts.length }>
         {
           pricedProducts.map(product =>
             <ProductPreview key={ product.id } product={product} region={region} isFeatured isPromotion={ isPromotion } locale={ locale }/>

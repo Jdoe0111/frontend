@@ -363,6 +363,9 @@
   },
   "home": {
     "offers": "عروض خاصة",
+    "best_sells": "الأكثر مبيعًا",
+    "popular_products": "المنتجات الرائجة",
+    "brands": "علاماتنا التجارية",
     "offer_card": {
       "discover_now": "اكتشف الآن",
       "from_price": "ابتداءً من {price} درهم"
