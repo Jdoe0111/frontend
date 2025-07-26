@@ -362,6 +362,7 @@
     }
   },
   "home": {
+    "offers": "عروض خاصة",
     "offer_card": {
       "discover_now": "اكتشف الآن",
       "from_price": "ابتداءً من {price} درهم"

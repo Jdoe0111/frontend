@@ -32,6 +32,7 @@ const style = {
 
 const OfferCard = ({ offer, colorScheme, locale }: OfferCardProps) => {
     const t = useTranslations('home.offer_card');
+    console.log(offer)
     return (
         <div 
             className={`relative w-full md:w-1/2 h-52 rounded-xl overflow-hidden flex items-center px-4 md:px-10 py-8 md:py-4 bg-no-repeat bg-contain ${ style[colorScheme].cardBg }`}

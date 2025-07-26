@@ -355,6 +355,7 @@
     }
   },
   "home": {
+    "offers": "Offres Spéciales",
     "offer_card": {
       "discover_now": "Découvrir Maintenant",
       "from_price": "À partir de {price} MAD"
