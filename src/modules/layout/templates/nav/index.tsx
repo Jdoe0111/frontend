@@ -11,7 +11,7 @@ import AllCategories from "@modules/layout/components/all-categories"
 import { retrieveCustomer } from "@lib/data/customer"
 import { retrieveCart } from "@lib/data/cart"
 import PromotionsBtn from "@modules/layout/components/promotions-btn"
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 export default async function Nav() {
 // const regions = await listRegions().then((regions: StoreRegion[]) => regions)
@@ -19,7 +19,8 @@ export default async function Nav() {
     const categories = await listCategories()
     const customer = await retrieveCustomer().catch(() => null)    
     const { items } = await retrieveCart() || {}
-    
+    const locale = await getLocale()
+        
     const navLinks = [
         { name: t('home'), active: true, to: "/" },
         { name: t('shop_by_brand'), active: false, to: "/brands" },
@@ -35,7 +36,7 @@ export default async function Nav() {
                         <a href="/" className="text-lg font-semibold">
                             <img src="/images/logo.svg" alt="Logo" className="max-h-11"/>
                         </a>
-                        <Search className="hidden md:flex" categories={ categories }/>
+                        <Search className="hidden md:flex" categories={ categories } locale={ locale }/>
                         <ContactCard className="hidden md:block"/>
                     </div>
                     <hr className="hidden md:block my-4"/>
@@ -58,7 +59,7 @@ export default async function Nav() {
                                     <svg className="h-5 w-5 me-2" stroke="currentColor" fill="currentColor" strokeWidth="0" viewBox="0 0 20 20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd"></path></svg>
                                     Toutes les Catégories
                                 </button> */}
-                                <AllCategories categories={ categories }/>
+                                <AllCategories categories={ categories } locale={ locale }/>
                                 <PromotionsBtn />
                             </div>
                             {

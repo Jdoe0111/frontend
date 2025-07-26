@@ -116,7 +116,8 @@
     }
   },
   "categories": {
-    "fallback_description": "فئة {title}."
+    "fallback_description": "فئة {title}.",
+    "popular": "الفئات المشهورة"
   },
   "order": {
     "confirmed_title": "تم تأكيد الطلب",

@@ -7,7 +7,8 @@ import { useTranslations } from 'next-intl';
 
 const RecursiveCategoryItem = ({ 
     category, 
-    onSelectCategory 
+    onSelectCategory,
+    locale
 }: { 
     category: StoreProductCategory; 
     onSelectCategory: (category: StoreProductCategory) => void;
@@ -30,7 +31,7 @@ const RecursiveCategoryItem = ({
             <div className="flex items-center justify-between px-2 rounded-md hover:bg-gray-100">
                 {/* Button to select the category */}
                 <LocalizedClientLink href={`/store?category=${ category.id }`} className="flex py-2.5 rounded-full text-left items-center" onClick={ handleSelect }>
-                    {category.name}
+                    { locale === "fr" ? category.name : JSON.parse(category.metadata?.translation)?.[locale]?.title }
                 </LocalizedClientLink>
                 
                 {/* Button to expand/collapse children */}
@@ -55,6 +56,7 @@ const RecursiveCategoryItem = ({
                         <RecursiveCategoryItem 
                             key={child.id} 
                             category={child} 
+                            locale={locale}
                             onSelectCategory={onSelectCategory}
                         />
                     ))}
@@ -66,6 +68,7 @@ const RecursiveCategoryItem = ({
 
 const AllCategories = ({ 
     categories, 
+    locale
 }: { 
     categories: StoreProductCategory[]; 
 }) => {
@@ -122,6 +125,7 @@ const AllCategories = ({
                                 key={category.id} 
                                 category={category}
                                 onSelectCategory={handleSelect}
+                                locale={locale}
                             />
                         ))}
                     </ul>

@@ -5,7 +5,7 @@ import Dropdown from "@modules/common/components/dropdown";
 import { useEffect, useState } from "react";
 import { useTranslations } from 'next-intl';
 
-export default function Search({ categories, className }: { categories: StoreProductCategory[], className?: string }) {
+export default function Search({ categories, locale, className }: { categories: StoreProductCategory[], locale: string, className?: string }) {
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategory, setSelectedCategory] = useState<StoreProductCategory | null>(null);
     const t = useTranslations('common.search');
@@ -20,13 +20,14 @@ export default function Search({ categories, className }: { categories: StorePro
             category_handle: selectedCategory ? selectedCategory.handle : 'all',
         });
         // Example: router.push(`/search?query=${searchTerm}&category=${selectedCategory?.handle || ''}`);
-        alert(`Searching for "${searchTerm}" in category: ${selectedCategory?.name || 'All Categories'}`);
+        alert(`Searching for "${searchTerm}" in category: ${ locale === "fr" ? selectedCategory?.name : JSON.parse(selectedCategory?.metadata?.translation)?.[locale]?.title || 'All Categories'}`);
     };
 
     return (
         <form onSubmit={handleSearch} className={`flex rtl:flex-row-reverse flex-1 max-w-lg ${ className }`}>
             {/* Category Dropdown Component */}
             <Dropdown 
+                locale={locale}
                 categories={categories}
                 selectedCategory={selectedCategory}
                 onSelectCategory={setSelectedCategory}

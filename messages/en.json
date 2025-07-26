@@ -104,7 +104,8 @@
     }
   },
   "categories": {
-    "fallback_description": "{title} category."
+    "fallback_description": "{title} category.",
+    "popular": "Popular categories"
   },
   "order": {
     "confirmed_title": "Order Confirmed",

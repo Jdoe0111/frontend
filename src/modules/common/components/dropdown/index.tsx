@@ -6,9 +6,11 @@ import { useTranslations } from 'next-intl';
 
 const RecursiveCategoryItem = ({ 
     category, 
+    locale,
     onSelectCategory 
 }: { 
     category: StoreProductCategory; 
+    locale: string;
     onSelectCategory: (category: StoreProductCategory) => void;
 }) => {
     const [isExpanded, setIsExpanded] = useState(false);
@@ -29,7 +31,7 @@ const RecursiveCategoryItem = ({
             <div className="flex items-center justify-between p-2 rounded-md hover:bg-gray-100">
                 {/* Button to select the category */}
                 <button type="button" onClick={handleSelect} className="flex-grow text-start">
-                    {category.name}
+                    { locale === "fr" ? category.name : JSON.parse(category.metadata?.translation)?.[locale]?.title }
                 </button>
                 
                 {/* Button to expand/collapse children */}
@@ -53,6 +55,7 @@ const RecursiveCategoryItem = ({
                     {category.category_children.map((child) => (
                         <RecursiveCategoryItem 
                             key={child.id} 
+                            locale={locale}
                             category={child} 
                             onSelectCategory={onSelectCategory}
                         />
@@ -67,10 +70,12 @@ const RecursiveCategoryItem = ({
  * The main dropdown component that manages its open/closed state.
  */
 const Dropdown = ({ 
+    locale,
     categories, 
     selectedCategory, 
     onSelectCategory 
 }: { 
+    locale: string,
     categories: StoreProductCategory[]; 
     selectedCategory: StoreProductCategory | null;
     onSelectCategory: (category: StoreProductCategory | null) => void;
@@ -110,7 +115,7 @@ const Dropdown = ({
                 className="flex items-center justify-center h-full px-4 text-sm font-medium text-gray-700 bg-tertiary-50 rounded-l-full hover:bg-gray-200 w-auto"
             >
                 <span className="truncate flex-grow text-start">
-                    {selectedCategory ? selectedCategory.name : t('category')}
+                    {selectedCategory ? locale === "fr" ? selectedCategory.name : JSON.parse(selectedCategory.metadata?.translation)?.[locale]?.title : t('category')}
                 </span>
                 <svg className={`w-4 h-4 ms-2 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -135,6 +140,7 @@ const Dropdown = ({
                         {categories.map((category) => (
                            <RecursiveCategoryItem 
                                 key={category.id} 
+                                locale={locale}
                                 category={category} 
                                 onSelectCategory={handleSelect}
                             />
