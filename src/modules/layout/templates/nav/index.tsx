@@ -24,7 +24,7 @@ export default async function Nav() {
     const navLinks = [
         { name: t('home'), active: true, to: "/" },
         { name: t('shop_by_brand'), active: false, to: "/brands" },
-        { name: t('about_us'), active: false, to: "/about" },
+        // { name: t('about_us'), active: false, to: "/about" },
         { name: t('contact'), active: false, to: "/contact" },
     ]
     return (
