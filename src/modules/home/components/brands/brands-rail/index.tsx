@@ -15,8 +15,8 @@ export default async function BrandsRail({
     return null
   }
   
+  if (brands.length === 0) return null
   return (
-    brands &&
     <SectionSlider title={ "Nos Marques" } slidesLength={ brands.length }>
         {
             brands.map(brand =>

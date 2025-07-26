@@ -29,10 +29,10 @@ export default async function ProductRail({
   }
   const isPromotion = collection?.handle === "promotions"
   const locale = await getLocale()
+  if (pricedProducts.length === 0) return null
   return (
     <SectionSlider title={ collection?.title } slidesLength={ pricedProducts.length }>
         {
-          pricedProducts &&
           pricedProducts.map(product =>
             <ProductPreview key={ product.id } product={product} region={region} isFeatured isPromotion={ isPromotion } locale={ locale }/>
           )

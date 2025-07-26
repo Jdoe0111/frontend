@@ -22,9 +22,8 @@ export default async function OffersRail({
   if (!offers) {
     return null
   }
-  
+  if (offers.length === 0) return null
   return (
-    packedOffers &&
     <SectionSlider title="Offres spéciales" slidesLength={ packedOffers.length } slidesPerView={ offersPerView }>
         {
             packedOffers.map((offers, index) =>
