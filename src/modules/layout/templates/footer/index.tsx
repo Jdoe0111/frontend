@@ -2,6 +2,7 @@ import { sdk } from "@lib/config"
 import Subscription from "../subscription"
 import Svg from "@modules/common/components/svg"
 import { getTranslations } from 'next-intl/server';
+import getImageUrl from "@lib/util/getImageUrl";
 
 const SOCIAL_MEDIA = ["facebook", "whatsapp", "instagram", "youtube"]
 
@@ -25,7 +26,7 @@ const Footer = async () => {
             <div className="flex space-x-4 rtl:space-x-reverse">
               {
                   socialMedia.map(social =>
-                      <a key={ social.id } href={ social.url || "#" } target="_blank">
+                      <a key={ social.id } href={ getImageUrl(social.url) || "#" } target="_blank">
                         <Svg url={ social.icon } className="h-4 w-4 md:h-5 md:w-5 text-secondary-70" />
                       </a>
                   )
