@@ -18,10 +18,14 @@ const SectionSlider = ({ title, slidesLength,  slidesPerView, children }: Sectio
     const [slides, setSlides] = useState<number>(5)
     const maxOffset = Math.ceil((slidesLength - slides) / slides)
     const [offset, setOffset] = useState<number>(0)
-    const translateX = -(offset * (100))
+    const [translateX, setTranslateX] = useState<number>(-(offset * 100))
     const goToNext = () => setOffset(prev => prev < maxOffset ? prev + 1 : prev)
     const goToPrevious = () => setOffset(prev => prev > 0 ? prev - 1 : prev)
     const gotTo = (index: number) => setOffset(index)
+    useEffect(() => {
+        if (document.dir === "rtl") setTranslateX(offset * 100)
+        else setTranslateX(-offset * 100)
+    }, [offset])
     useEffect(() => {
         const updateSlidesPerView = () => {
             if (window.innerWidth < 768) setSlides(slidesPerView?.mobile || 2)

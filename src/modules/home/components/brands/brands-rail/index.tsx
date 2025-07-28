@@ -22,7 +22,7 @@ export default async function BrandsRail({
     <SectionSlider title={ t("brands") } slidesLength={ brands.length }>
         {
             brands.map(brand =>
-              <a key={ brand.id } href={ `/brands/${ brand.id }` }>
+              <a key={ brand.id } href={ `/brands/${ brand.id }` } className="flex justify-center items-center">
                 <img src={ brand.image ? getImageUrl(brand.image) : "#" } alt={ brand.title } className="max-h-20 object-contain"/>
               </a>
             )
