@@ -1,4 +1,5 @@
 import { sdk } from "@lib/config"
+import getImageUrl from "@lib/util/getImageUrl"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Svg from "@modules/common/components/svg"
 import LocaleSwitch from "@modules/layout/components/locale-switch"
@@ -20,7 +21,7 @@ const TopBar = async ({ customer }) => {
                     {
                         socialMedia.map(social =>
                             <a key={ social.id } href={ social.url || "#" } target="_blank">
-                                <Svg url={ social.icon } className="h-4 w-4 md:h-5 md:w-5" />
+                                <Svg url={ getImageUrl(social.icon) } className="h-4 w-4 md:h-5 md:w-5" />
                             </a>
                         )
                     }

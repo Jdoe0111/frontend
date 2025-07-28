@@ -9,9 +9,10 @@ const Footer = async () => {
   const t = await getTranslations('layout.footer');
   const { socials } = await sdk.client.fetch("/store/socials")
   const socialMedia = socials.filter(social => SOCIAL_MEDIA.includes(social.name.toLowerCase()))
-  const [{ value: phone } = { value: "" }] = socials.filter(social => social.name === "phone")
-  const [{ value : email } = { value: "" }] = socials.filter(social => social.name === "email")
-  const [{ value : address } = { value: "" }] = socials.filter(social => social.name === "address")
+  const [{ value: phone } = { value: "" }] = socials.filter(social => social.name.toLowerCase() === "phone")
+  const [{ value: whatsapp } = { value: "" }] = socials.filter(social => social.name.toLowerCase() === "whatsapp")
+  const [{ value : email } = { value: "" }] = socials.filter(social => social.name.toLowerCase() === "email")
+  const [{ value : address } = { value: "" }] = socials.filter(social => social.name.toLowerCase() === "address")
 
   return (
     <footer className="w-full">
@@ -37,6 +38,7 @@ const Footer = async () => {
           </div>
           <div>
             <h4 className="text-base mb-2 font-bold">{t('contact_us')}</h4>
+            <p className="text-mute rtl:text-end" style={{ direction: "ltr" }}>{ whatsapp }</p>
             <p className="text-mute rtl:text-end" style={{ direction: "ltr" }}>{ phone }</p>
             <p className="text-mute">{ email }</p>
           </div>

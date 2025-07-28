@@ -1,5 +1,3 @@
-"use client"
-
 import { Text } from "@medusajs/ui"
 import { listProducts } from "@lib/data/products"
 import { getProductPrice } from "@lib/util/get-product-price"
@@ -8,6 +6,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
 import { useTranslations } from 'next-intl';
+import getImageUrl from "@lib/util/getImageUrl"
 
 export default function ProductPreview({
   product,
@@ -58,7 +57,7 @@ export default function ProductPreview({
             <div className="rounded-xl overflow-hidden">
                 {/* image with tag */}
                 <div className="relative h-52 mb-4 overflow-hidden">
-                    <img src={ product.thumbnail || "#" } alt="Product" className="max-w-full max-h-full h-full object-contain rounded-xl" />
+                    <img src={ product.thumbnail ? getImageUrl(product.thumbnail) : "#" } alt="Product" className="max-w-full max-h-full h-full object-contain rounded-xl" />
                     {
                       isPromotion
                       ? <span className="absolute start-2 top-2 bg-red-500 text-white text-xs rounded-full font-semibold py-1 px-2">{t('promo')}</span>

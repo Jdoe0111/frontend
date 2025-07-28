@@ -1,4 +1,5 @@
 import { listBrands } from "@lib/data/brands"
+import getImageUrl from "@lib/util/getImageUrl"
 import { HttpTypes } from "@medusajs/types"
 
 // import ProductPreview from "@modules/brands/components/product-preview"
@@ -22,7 +23,7 @@ export default async function BrandsRail({
         {
             brands.map(brand =>
               <a key={ brand.id } href={ `/brands/${ brand.id }` }>
-                <img src={ brand.image } alt={ brand.title } className="max-h-20 object-contain"/>
+                <img src={ brand.image ? getImageUrl(brand.image) : "#" } alt={ brand.title } className="max-h-20 object-contain"/>
               </a>
             )
         }
