@@ -60,7 +60,7 @@ const SectionSlider = ({ title, slidesLength,  slidesPerView, children }: Sectio
                     { children }
                 </div>
             </div>
-            <div className="flex space-x-3 w-fit mx-auto">
+            <div className="flex space-x-3 rtl:space-x-reverse w-fit mx-auto">
                 {
                     Array.from({ length: maxOffset + 1 }, (_, i) => i).map(indicator =>
                         <button 

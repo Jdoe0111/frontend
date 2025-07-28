@@ -28,7 +28,7 @@ export default async function OffersRail({
     <SectionSlider title={ t("offers") } slidesLength={ packedOffers.length } slidesPerView={ offersPerView }>
         {
             packedOffers.map((offers, index) =>
-                <div key={ index } className="!w-full space-x-0 space-y-2 md:space-x-2 md:space-y-0 md:flex">
+                <div key={ index } className="!w-full space-x-0 space-y-2 md:space-x-2 md:rtl:space-x-reverse md:space-y-0 md:flex">
                   {
                     offers.map((offer, index) =>
                       <OfferCard key={ index } offer={ offer } locale={ locale } colorScheme={ index % 2 === 0 ? "secondary" : "primary" }/>

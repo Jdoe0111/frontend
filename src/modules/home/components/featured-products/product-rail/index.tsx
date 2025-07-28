@@ -34,7 +34,7 @@ export default async function ProductRail({
   const locale = await getLocale()
   if (pricedProducts.length === 0) return null
   return (
-    <SectionSlider title={ t(title) } slidesLength={ pricedProducts.length }>
+    <SectionSlider title={ t(title || collection.title.toLowerCase()) } slidesLength={ pricedProducts.length }>
         {
           pricedProducts.map(product =>
             <ProductPreview key={ product.id } product={product} region={region} isFeatured isPromotion={ isPromotion } locale={ locale }/>

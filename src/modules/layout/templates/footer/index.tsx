@@ -22,7 +22,7 @@ const Footer = async () => {
           <div>
             {/* Logo & socials */}
             <img src="/images/logo.svg" alt="Logo" className="mb-4"/>
-            <div className="flex space-x-4">
+            <div className="flex space-x-4 rtl:space-x-reverse">
               {
                   socialMedia.map(social =>
                       <a key={ social.id } href={ social.url || "#" } target="_blank">
