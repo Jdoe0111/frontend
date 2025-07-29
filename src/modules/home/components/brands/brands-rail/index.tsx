@@ -23,7 +23,7 @@ export default async function BrandsRail({
         {
             brands.map(brand =>
               <a key={ brand.id } href={ `/brands/${ brand.id }` } className="flex justify-center items-center">
-                <img src={ brand.image ? getImageUrl(brand.image) : "#" } alt={ brand.title } className="max-h-20 object-contain"/>
+                <img src={ brand.image || "#" } alt={ brand.title } className="max-h-20 object-contain"/>
               </a>
             )
         }

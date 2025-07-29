@@ -21,7 +21,7 @@ const TopBar = async ({ customer }) => {
                     {
                         socialMedia.map(social =>
                             <a key={ social.id } href={ social.url || "#" } target="_blank">
-                                <Svg url={ getImageUrl(social.icon) } className="h-4 w-4 md:h-5 md:w-5" />
+                                <Svg url={ social.icon || "#" } className="h-4 w-4 md:h-5 md:w-5" />
                             </a>
                         )
                     }
