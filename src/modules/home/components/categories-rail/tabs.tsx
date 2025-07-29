@@ -7,7 +7,7 @@ import { useState } from "react"
 const Tabs = ({ categories, locale }) => {
     // const categories: string[] = Array.from(new Set(products.map(product => product.categories?.[0].name)))
     const [selectedCategory, setSelectedCategory] = useState<string>(categories[0]?.id || null)
-    const [products, setProducts] = useState([])
+    const [products, setProducts] = useState(categories[0]?.products || [])
     const tCategories = useTranslations("categories")
     const handleClick = (id: string) => {
         const [category] = categories.filter(category => category.id === id)
