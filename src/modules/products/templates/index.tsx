@@ -37,7 +37,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
     <>
       <div className="max-w-screen-lg mx-auto px-4 py-8">
         <div className="text-gray-500 text-sm font-semibold mb-8">
-          {t('breadcrumb_home')} &gt; {t('breadcrumb_products')} &gt; { product.categories?.[0].name } &gt; { productInfo.title }
+          {t('breadcrumb_home')} &gt; {t('breadcrumb_products')} &gt; { locale === "fr" ? product.categories?.[0]?.name : JSON.parse(product.categories[0].metadata?.translation)[locale].title } &gt; { productInfo?.title }
         </div>
         <div className="block md:flex gap-8">
           <div className="block relative mb-2 md:w-1/2">
