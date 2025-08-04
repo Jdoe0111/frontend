@@ -1,4 +1,5 @@
 import { getBaseURL } from "@lib/util/env"
+import { Toaster } from "@medusajs/ui"
 import { Metadata } from "next"
 import { NextIntlClientProvider } from "next-intl"
 import { getLocale } from "next-intl/server"
@@ -16,6 +17,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         <NextIntlClientProvider>
           <main className="relative">{props.children}</main>
         </NextIntlClientProvider>
+        <Toaster />
       </body>
     </html>
   )
