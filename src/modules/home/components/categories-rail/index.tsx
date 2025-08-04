@@ -1,5 +1,5 @@
 import { listProducts } from "@lib/data/products"
-import { HttpTypes } from "@medusajs/types"
+import { HttpTypes, StoreRegion } from "@medusajs/types"
 import Tabs from "./tabs"
 import { getLocale } from "next-intl/server"
 import { listCategories } from "@lib/data/categories"
@@ -25,9 +25,13 @@ const getPopular: any = (categories: any[]) => {
     return cats
 }
 
-const CategoryRail = async () => {
+const CategoryRail = async ({ region }: { region: StoreRegion }) => {
     const categories = await listCategories()
     const popularCategories = categories ? getPopular(categories) : []
+    for (let category of popularCategories) {
+        const { response: { products } } = await listProducts({ regionId: region.id, queryParams: { category_id: category.id } })
+        category.products = products
+    }
     const locale = await getLocale()
     return (
         <Tabs categories={ popularCategories } locale={ locale }/>
