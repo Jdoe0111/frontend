@@ -98,6 +98,14 @@
   "cart": {
     "title": "Cart",
     "description": "Your shopping cart page where you can review and edit products before checkout.",
+    "sign_in_prompt": {
+      "heading": "Log in for a better experience",
+      "subheading": "Save your cart, manage your orders, and enjoy faster checkout.",
+      "sign_in": "Sign in"
+    },
+    "item_select": {
+      "placeholder": "Choose..."
+    },
     "empty": {
       "heading": "Your cart is empty",
       "message": "You don't have anything in your cart. Let's change that, use the link below to start browsing our products.",

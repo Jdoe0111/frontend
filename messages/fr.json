@@ -103,6 +103,14 @@
   "cart": {
     "title": "Panier",
     "description": "Votre page panier où vous pouvez vérifier et modifier les produits avant de finaliser l'achat.",
+    "sign_in_prompt": {
+      "heading": "Connectez-vous pour une meilleure expérience",
+      "subheading": "Enregistrez votre panier, gérez vos commandes et profitez d'un paiement plus rapide.",
+      "sign_in": "Se connecter"
+    },
+    "item_select": {
+      "placeholder": "Choisir..."
+    },
     "empty": {
       "heading": "Votre panier est vide",
       "message": "Votre panier est vide. Changeons cela, utilisez le lien ci-dessous pour commencer à parcourir nos produits.",
