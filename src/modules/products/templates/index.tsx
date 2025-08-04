@@ -33,6 +33,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
     return notFound()
   }
   const productInfo = locale === "fr" ? product : product.product_translations.filter(product => product?.locale === locale)?.[0] || {}
+  console.log(productInfo)
   return (
     <>
       <div className="max-w-screen-lg mx-auto px-4 py-8">

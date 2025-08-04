@@ -36,6 +36,7 @@ export default function ProductPreview({
   const t = useTranslations('products.product_preview');
   const productInfo = locale === "fr" ? product : product.product_translations?.filter(product => product?.locale === locale)?.[0] || {}
   const catTranslation = JSON.parse(product.categories?.[0]?.metadata?.translation || "{}")?.[locale]
+  console.log(cheapestPrice)
   return (
     <LocalizedClientLink href={`/products/${product.handle}`} className="group">
       <div data-testid="product-wrapper">
@@ -59,7 +60,7 @@ export default function ProductPreview({
                 <div className="relative h-52 mb-4 overflow-hidden">
                     <img src={ product.thumbnail || "#" } alt="Product" className="max-w-full max-h-full h-full object-contain rounded-xl" />
                     {
-                      isPromotion
+                      isPromotion || (cheapestPrice?.calculated_price_number < cheapestPrice?.original_price_number)
                       ? <span className="absolute start-2 top-2 bg-red-500 text-white text-xs rounded-full font-semibold py-1 px-2">{t('promo')}</span>
                       : <span className="absolute start-2 top-2 bg-secondary-70 text-white text-xs rounded-full font-semibold py-1 px-2">{t('nouveau')}</span>
                     }
@@ -69,7 +70,9 @@ export default function ProductPreview({
                 {/* title */}
                 <p className="text-body font-semibold mb-5">{ productInfo?.title }</p>
                 {/* price */}
-                <span className="text-sm text-secondary-70">{ product.variants?.[0]?.calculated_price?.original_amount } { `${product.variants?.[0]?.calculated_price?.currency_code}`.toUpperCase() }</span>
+                {/* <span className="text-sm text-secondary-70">{ product.variants?.[0]?.calculated_price?.original_amount } { `${product.variants?.[0]?.calculated_price?.currency_code}`.toUpperCase() }</span> */}
+                {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
+                
             </div>
         </div>
       </div>
