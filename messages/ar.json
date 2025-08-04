@@ -16,7 +16,8 @@
     "line_item_unit_price": { "original": "الأصلي" },
     "line_item_price": { "original": "الأصلي" },
     "line_item_options": { "variant": "النوع" },
-    "search": { "placeholder": "عن ماذا تبحث؟" }
+    "search": { "placeholder": "عن ماذا تبحث؟" },
+    "similar_products": "منتجات مشابهة"
   },
   "error": {
     "something_went_wrong": "حدث خطأ ما",

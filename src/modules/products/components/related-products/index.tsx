@@ -2,7 +2,7 @@ import { listProducts } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
 import { HttpTypes } from "@medusajs/types"
 import Product from "../product-preview"
-import { getLocale } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 
 type RelatedProductsProps = {
   product: HttpTypes.StoreProduct
@@ -14,7 +14,7 @@ export default async function RelatedProducts({
   countryCode,
 }: RelatedProductsProps) {
   const region = await getRegion(countryCode)
-
+  const t = await getTranslations("common")
   if (!region) {
     return null
   }
@@ -57,7 +57,7 @@ export default async function RelatedProducts({
           You might also want to check out these products.
         </p>
       </div> */}
-      <h2 className="text-2xl font-bold mb-8">Produits Similaires</h2>
+      <h2 className="text-2xl font-bold mb-8">{ t('similar_products') }</h2>
       <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8">
         {products.map((product) => (
           <li key={product.id}>

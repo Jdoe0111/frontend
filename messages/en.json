@@ -16,7 +16,8 @@
     "line_item_unit_price": { "original": "Original" },
     "line_item_price": { "original": "Original" },
     "line_item_options": { "variant": "Variant" },
-    "search": { "placeholder": "What are you looking for?" }
+    "search": { "placeholder": "What are you looking for?" },
+    "similar_products": "Similar Products"
   },
   "error": {
     "something_went_wrong": "Something went wrong",
